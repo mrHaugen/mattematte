@@ -313,25 +313,23 @@
 				</div>
 			{/if}
 		{/if}
-		<!-- Back link and countdown share one row. Small screens: pinned to the top of the
-			 viewport, countdown centred. Roomy screens: the width of the content column,
+		<!-- Back link on the left, countdown and score on the right. Small screens: pinned
+			 across the top of the viewport. Roomy screens: the width of the content column,
 			 floating roughly midway between the top of the screen and the task. -->
 		<div
-			class="fixed inset-x-0 top-[calc(env(safe-area-inset-top)+0.75rem)] z-20 grid grid-cols-3 items-center px-3 roomy:absolute roomy:top-auto roomy:right-auto roomy:bottom-full roomy:left-1/2 roomy:mb-[14svh] roomy:flex roomy:w-sm roomy:-translate-x-1/2 roomy:justify-between roomy:px-0"
+			class="fixed inset-x-0 top-[calc(env(safe-area-inset-top)+0.75rem)] z-20 flex items-center justify-between gap-2 px-3 roomy:absolute roomy:top-auto roomy:right-auto roomy:bottom-full roomy:left-1/2 roomy:mb-[14svh] roomy:w-sm roomy:-translate-x-1/2 roomy:px-0"
 			aria-hidden="true"
 		>
-			<div class="justify-self-start">
-				<BackLink url={backUrl} />
-			</div>
-			<div class="flex items-center gap-2 justify-self-center">
+			<BackLink url={backUrl} />
+			<div class="flex items-center gap-2">
 				<div
-					class="rounded-full border-2 border-slate-200 bg-white px-4 py-1 font-bold text-slate-600 tabular-nums shadow-xs"
+					class="rounded-full border-2 border-slate-200 bg-white px-4 py-1 font-bold whitespace-nowrap text-slate-600 tabular-nums shadow-xs"
 				>
 					{Math.floor(timer / 60)}:{String(timer % 60).padStart(2, '0')}
 				</div>
 				{#if numberOfCorrectAnswers > 0}
 					<div
-						class="rounded-full border-2 border-emerald-200 bg-emerald-50 px-3 py-1 font-bold text-emerald-600 tabular-nums shadow-xs"
+						class="rounded-full border-2 border-emerald-200 bg-emerald-50 px-3 py-1 font-bold whitespace-nowrap text-emerald-600 tabular-nums shadow-xs"
 					>
 						✓ {numberOfCorrectAnswers}
 					</div>
