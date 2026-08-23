@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* Screens with room to spare above the centred content — used to place the
+   back button in flow instead of pinning it to the viewport corner. */
+@custom-variant roomy (@media (width >= 40rem) and (height >= 40rem));
+
 @theme {
 	--font-sans:
 		ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, ui-sans-serif, system-ui,

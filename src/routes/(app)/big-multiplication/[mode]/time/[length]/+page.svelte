@@ -33,8 +33,6 @@
 	});
 </script>
 
-<BackButton url={`/big-multiplication/${page.params.mode}`} />
-
 {#if challengeIsStarted === true}
 	<Challenge
 		{timer}
@@ -42,8 +40,11 @@
 		arithmeticOperation="big-multiplication"
 		{mode}
 		restartUrl={`/big-multiplication/${page.params.mode}`}
+		backUrl={`/big-multiplication/${page.params.mode}`}
 	/>
 {:else}
+	<BackButton url={`/big-multiplication/${page.params.mode}`} />
+
 	<div class="flex w-full max-w-sm flex-col items-center">
 		<h1
 			class="text-center text-2xl font-extrabold"

@@ -23,7 +23,7 @@
 
 <BackButton url="/" />
 
-<div class="w-full max-w-sm pt-12">
+<div class="w-full max-w-sm">
 	<h1
 		class="text-center text-2xl font-extrabold"
 		aria-label="Use links below to select difficulty level"

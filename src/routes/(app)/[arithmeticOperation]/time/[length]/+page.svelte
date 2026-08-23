@@ -45,11 +45,11 @@
 	});
 </script>
 
-<BackButton url={`/${arithmeticOperation}`} />
-
 {#if challengeIsStarted === true}
-	<Challenge {timer} {selectedTables} {arithmeticOperation} />
+	<Challenge {timer} {selectedTables} {arithmeticOperation} backUrl={`/${arithmeticOperation}`} />
 {:else}
+	<BackButton url={`/${arithmeticOperation}`} />
+
 	<div class="flex w-full max-w-sm flex-col items-center">
 		<h1
 			class="text-center text-2xl font-extrabold"
