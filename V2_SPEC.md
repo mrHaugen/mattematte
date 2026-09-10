@@ -313,7 +313,7 @@ Tester: regelpresedens for alle fakta 1–10; `hint` inneholder aldri produktet 
 
 Manuelt: intro viser linje + prikker; hint-stige tekst → bilde; 380 px: 10×10-prikker passer.
 
-### Fase 4 — `v2/phase-4: numpad and answer-mode setting`
+### Fase 4 — `v2/phase-4: numpad and answer-mode setting` ✅ ferdig
 
 Mål: gjenhentingsøving. `Numpad.svelte`, `decideInput` per oppgave, tenketid fra første tast, `/v2/innstillinger` med svarmåte, `settings.ts` koblet til `SessionConfig`.
 

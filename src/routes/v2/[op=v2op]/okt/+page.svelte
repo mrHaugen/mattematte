@@ -10,13 +10,12 @@
 	const op = $derived(isOperation(page.params.op) ? page.params.op : null);
 	const profile = $derived(app.profile);
 
-	// TODO fase 4: app.settings.answerMode (the numpad arrives then)
 	const config = $derived(
 		op
 			? parseSessionParams(
 					new URLSearchParams(page.url.search),
 					op,
-					'buttons',
+					app.settings.answerMode,
 					app.settings.defaultLimit
 				)
 			: null

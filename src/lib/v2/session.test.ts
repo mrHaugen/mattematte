@@ -131,6 +131,14 @@ describe('drill', () => {
 		expect(b.item!.alternatives).toHaveLength(3);
 	});
 
+	it('a numpad answer is recorded as typed with the think time the UI measured', () => {
+		let s = started({ mode: { kind: 'tables', tables: [2] } }, learningRecords());
+		const item = s.item!;
+		expect(item.input).toBe('numpad');
+		s = reduce(s, { type: 'answer', value: item.display.answer, thinkMs: 1875, at: 5000 }, deps);
+		expect(s.records[item.id].recent.at(-1)).toMatchObject({ ok: true, typed: true, ms: 1875 });
+	});
+
 	it('records becameKnown when a fact is promoted', () => {
 		const records = learningRecords();
 		// two fast correct already; the third promotes

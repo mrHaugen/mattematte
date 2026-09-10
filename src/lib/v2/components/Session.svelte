@@ -8,12 +8,19 @@
 	import FactPrompt from '#lib/v2/components/FactPrompt.svelte';
 	import HintPanel from '#lib/v2/components/HintPanel.svelte';
 	import IntroCard from '#lib/v2/components/IntroCard.svelte';
+	import Numpad from '#lib/v2/components/Numpad.svelte';
 	import SessionHud from '#lib/v2/components/SessionHud.svelte';
 	import Summary from '#lib/v2/components/Summary.svelte';
 	import type { FactId } from '#lib/v2/facts.ts';
 	import type { FactRecord } from '#lib/v2/mastery.ts';
 	import { mathRandomRng } from '#lib/v2/rng.ts';
-	import { createSession, reduce, type SessionConfig, type SessionEvent } from '#lib/v2/session.ts';
+	import {
+		createSession,
+		reduce,
+		type SessionConfig,
+		type SessionEvent,
+		type SessionState
+	} from '#lib/v2/session.ts';
 	import { hintStepsFor, strategyFor } from '#lib/v2/strategies.ts';
 
 	let {
@@ -38,6 +45,13 @@
 		const next = reduce(session, event, { rng: mathRandomRng });
 		if (next.records !== session.records || next.itemCounter !== session.itemCounter) {
 			persist(next.records, next.itemCounter);
+		}
+		// A fresh prompt starts with an empty numpad; the typed answer stays visible through
+		// the feedback toast (promptKey is null there, so it is not a new prompt).
+		const nextPrompt = promptKeyOf(next);
+		if (nextPrompt !== null && nextPrompt !== promptKeyOf(session)) {
+			typed = '';
+			firstKeyAt = 0;
 		}
 		session = next;
 	}
@@ -65,19 +79,31 @@
 	});
 
 	// ---- think time: measured from the moment a prompt the child must answer appears ----
+	// Buttons: until the answer is chosen. Numpad: until the first digit (retrieval latency,
+	// not typing speed).
 	let taskStartTime = 0;
-	const promptKey = $derived(
-		phase === 'intro-copy' || phase === 'drill' || phase === 'error-copy'
+	let firstKeyAt = 0;
+	let typed = $state('');
+
+	function promptKeyOf(state: SessionState): string | null {
+		const { phase, item } = state;
+		return phase === 'intro-copy' || phase === 'drill' || phase === 'error-copy'
 			? `${phase}:${item?.index ?? -1}`
-			: null
-	);
+			: null;
+	}
+	const promptKey = $derived(promptKeyOf(session));
 	$effect(() => {
 		if (promptKey !== null) taskStartTime = Date.now();
 	});
 
+	function firstKey() {
+		if (firstKeyAt === 0) firstKeyAt = Date.now();
+	}
+
 	function answer(value: number) {
 		const now = Date.now();
-		dispatch({ type: 'answer', value, thinkMs: now - taskStartTime, at: now });
+		const end = item?.input === 'numpad' && firstKeyAt > 0 ? firstKeyAt : now;
+		dispatch({ type: 'answer', value, thinkMs: end - taskStartTime, at: now });
 	}
 
 	// ---- auto-continue after the toast (550 ms) and the modelled fact (1500 ms) ----
@@ -93,6 +119,9 @@
 		item ? `${item.index}:${item.errored && phase !== 'error-model' ? 'copy' : 'main'}` : ''
 	);
 	const choicesInert = $derived(phase === 'feedback' || phase === 'error-model');
+	const answering = $derived(
+		phase === 'intro-copy' || phase === 'drill' || phase === 'error-copy' || phase === 'feedback'
+	);
 </script>
 
 {#if phase === 'summary'}
@@ -116,18 +145,31 @@
 					note={session.feedbackText}
 					onready={() => dispatch({ type: 'ready' })}
 				/>
-			{:else if item && item.alternatives}
+			{:else if item}
 				<div class="pb-8">
-					<FactPrompt display={item.display} withAnswer={phase === 'error-model'} />
+					<FactPrompt
+						display={item.display}
+						withAnswer={phase === 'error-model'}
+						typed={item.input === 'numpad' && answering ? typed : null}
+					/>
 				</div>
-				<AnswerChoices
-					alternatives={item.alternatives}
-					answer={item.display.answer}
-					resetKey={choicesKey}
-					highlight={phase === 'error-model'}
-					disabled={choicesInert}
-					onselect={answer}
-				/>
+				{#if item.input === 'numpad'}
+					<Numpad
+						bind:value={typed}
+						disabled={choicesInert}
+						onsubmit={answer}
+						onfirstkey={firstKey}
+					/>
+				{:else if item.alternatives}
+					<AnswerChoices
+						alternatives={item.alternatives}
+						answer={item.display.answer}
+						resetKey={choicesKey}
+						highlight={phase === 'error-model'}
+						disabled={choicesInert}
+						onselect={answer}
+					/>
+				{/if}
 				{#if phase === 'error-model' && strategy}
 					<div class="mt-6">
 						<ErrorModel
