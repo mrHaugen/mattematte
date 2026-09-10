@@ -10,3 +10,6 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 .vercel
+
+# Personal Claude Code permission allowlist
+.claude/settings.local.json
