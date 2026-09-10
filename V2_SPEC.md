@@ -293,7 +293,7 @@ Tester:
 - `storage`: fersk state ved manglende nøkkel og versjonsavvik; roundtrip; `purgeOtherVersions` sletter bare `mm:v2:<annen>`; `resetOperation`; skriver aldri uprefiksede nøkler.
 - `profiles`: opprett/aktiver/slett; aktiv nullstilles ved sletting.
 
-### Fase 2 — `v2/phase-2: walking skeleton`
+### Fase 2 — `v2/phase-2: walking skeleton` ✅ ferdig
 
 Mål: `/v2` brukbar ende-til-ende for gange og dele: profil → Øv → tidsøkt med 3 knapper, minimal intro (vis → dekk til → skriv inn), feilretting med modellering + copy + re-kø, oppsummering.
 

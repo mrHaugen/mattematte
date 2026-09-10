@@ -5,8 +5,16 @@
 		alternative,
 		isCorrect,
 		task,
-		onselect
-	}: { alternative: number; isCorrect: boolean; task: unknown; onselect: () => void } = $props();
+		onselect,
+		highlight = false
+	}: {
+		alternative: number;
+		isCorrect: boolean;
+		task: unknown;
+		onselect: () => void;
+		/** v2: draw a ring around the button (used to point at the correct answer) */
+		highlight?: boolean;
+	} = $props();
 
 	const correctAnimations = [
 		'anim-bounce',
@@ -90,7 +98,9 @@
 <button class="relative h-20 w-20" onclick={handleClick} translate="no">
 	<span
 		bind:this={faceEl}
-		class="face btn btn-white h-full w-full text-3xl font-extrabold {animation} {feedback}"
+		class="face btn btn-white h-full w-full text-3xl font-extrabold {animation} {feedback} {highlight
+			? 'highlight'
+			: ''}"
 		onanimationend={() => {
 			if (feedback === 'incorrect') feedback = '';
 		}}>{alternative}</span
@@ -115,6 +125,10 @@
 		border-color: #fda4af;
 		background-color: #ffe4e6;
 		color: #e11d48;
+	}
+	.face.highlight {
+		border-color: #059669;
+		box-shadow: 0 0 0 4px #6ee7b7;
 	}
 
 	.anim-pop-in {

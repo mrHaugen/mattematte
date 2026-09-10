@@ -13,7 +13,13 @@ Svelte 5 runes + Tailwind 4 + vitest. Package manager is pnpm.
 - SvelteKit 3 preview: adapter and preprocess are configured in
   `vite.config.ts` (there is no `svelte.config.js`); `tsconfig.json` extends
   `$app/tsconfig`; use `browser` from `$app/env` (not `$app/environment`) and
-  `page` from `$app/state`.
+  `page` from `$app/state`. `#lib` is a package.json subpath import, so
+  `.ts` modules must be imported with the extension
+  (`#lib/v2/facts.ts`). Param matchers live in `src/params/index.ts` via
+  `defineParams` from `@sveltejs/kit/params`; `page.url.searchParams` is
+  read-only, copy it with `new URLSearchParams(page.url.search)`.
+- Svelte code under `src/lib/v2/components` and `src/routes/v2` is written
+  through the `svelte-file-editor` agent and checked with `svelte-autofixer`.
 - Logic modules must not touch `localStorage` directly; inject a storage
   adapter so they are testable. v1 logic lives in
   `src/lib/components/utils.ts`; v2 logic lives in pure modules under
