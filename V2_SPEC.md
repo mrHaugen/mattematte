@@ -303,7 +303,7 @@ Tester (`session.test.ts`): start gir intro for fersk elev; riktig intro-copy ma
 
 Manuelt: `/v2` → profil → Multiplikasjon → Øv 1 min → intro for 2-familien → gjør en feil, se modellkort, copy og re-spørsmål 2–4 senere → oppsummering → «En gang til» → refresh og bekreft persistens → `/v2/division` → v1 `/multiplication` virker fortsatt og v1-nøkler er urørt (DevTools → Application). Bekreft `ssr = false` via view-source.
 
-### Fase 3 — `v2/phase-3: strategies, worked intro, hints`
+### Fase 3 — `v2/phase-3: strategies, worked intro, hints` ✅ ferdig
 
 Mål: begrepslaget. Full `IntroCard` (ferdig linje + `DotArray`), `HintPanel` i drill (hintede forsøk ekskludert fra bevis), delehint mot gangefaktaet, feilmodell viser ferdig linje.
 

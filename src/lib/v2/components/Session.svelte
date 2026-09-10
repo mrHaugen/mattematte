@@ -6,6 +6,7 @@
 	import AnswerChoices from '#lib/v2/components/AnswerChoices.svelte';
 	import ErrorModel from '#lib/v2/components/ErrorModel.svelte';
 	import FactPrompt from '#lib/v2/components/FactPrompt.svelte';
+	import HintPanel from '#lib/v2/components/HintPanel.svelte';
 	import IntroCard from '#lib/v2/components/IntroCard.svelte';
 	import SessionHud from '#lib/v2/components/SessionHud.svelte';
 	import Summary from '#lib/v2/components/Summary.svelte';
@@ -13,6 +14,7 @@
 	import type { FactRecord } from '#lib/v2/mastery.ts';
 	import { mathRandomRng } from '#lib/v2/rng.ts';
 	import { createSession, reduce, type SessionConfig, type SessionEvent } from '#lib/v2/session.ts';
+	import { hintStepsFor, strategyFor } from '#lib/v2/strategies.ts';
 
 	let {
 		config,
@@ -42,6 +44,8 @@
 
 	const phase = $derived(session.phase);
 	const item = $derived(session.item);
+	const strategy = $derived(item ? strategyFor(item.fact, item.display) : null);
+	const hintSteps = $derived(item ? hintStepsFor(item.fact, item.display) : []);
 
 	// ---- clock ----
 	// svelte-ignore state_referenced_locally
@@ -105,9 +109,10 @@
 		{/if}
 
 		<div class="flex min-h-[280px] flex-col items-center">
-			{#if item && phase === 'intro-show'}
+			{#if item && strategy && phase === 'intro-show'}
 				<IntroCard
 					display={item.display}
+					{strategy}
 					note={session.feedbackText}
 					onready={() => dispatch({ type: 'ready' })}
 				/>
@@ -123,9 +128,21 @@
 					disabled={choicesInert}
 					onselect={answer}
 				/>
-				{#if phase === 'error-model'}
+				{#if phase === 'error-model' && strategy}
 					<div class="mt-6">
-						<ErrorModel text={session.feedbackText} display={item.display} />
+						<ErrorModel
+							text={session.feedbackText}
+							display={item.display}
+							worked={strategy.worked}
+						/>
+					</div>
+				{:else if phase === 'drill'}
+					<div class="mt-6 w-full">
+						<HintPanel
+							steps={hintSteps}
+							revealed={item.hintLevel}
+							onreveal={() => dispatch({ type: 'hint', at: Date.now() })}
+						/>
 					</div>
 				{/if}
 			{/if}
