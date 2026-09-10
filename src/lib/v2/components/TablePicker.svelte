@@ -1,0 +1,48 @@
+<script lang="ts">
+	let { tables = $bindable(), range }: { tables: number[]; range: { min: number; max: number } } =
+		$props();
+
+	const all = $derived(Array.from({ length: range.max - range.min + 1 }, (_, i) => range.min + i));
+	const isSmall = $derived(range.max <= 10);
+
+	function toggle(table: number) {
+		const next = tables.includes(table) ? tables.filter((t) => t !== table) : [...tables, table];
+		tables = next.sort((a, b) => a - b);
+	}
+
+	const selected = 'border-emerald-500 bg-emerald-50 text-emerald-700 hover:bg-emerald-50';
+</script>
+
+<div>
+	<div class="grid gap-2 {isSmall ? 'grid-cols-5' : 'grid-cols-3'}" translate="no">
+		{#each all as table (table)}
+			{@const on = tables.includes(table)}
+			<button
+				type="button"
+				class="btn btn-white py-1.5 text-lg {on ? selected : ''}"
+				aria-pressed={on}
+				aria-label="{table}-gangen"
+				onclick={() => toggle(table)}
+			>
+				{table}
+			</button>
+		{/each}
+	</div>
+	<div class="mt-1.5 flex items-center justify-between text-xs font-semibold text-slate-500">
+		<div class="flex gap-3">
+			<button
+				type="button"
+				class="rounded-md px-1 py-0.5 hover:text-slate-700 hover:underline"
+				onclick={() => (tables = [...all])}>Velg alle</button
+			>
+			<button
+				type="button"
+				class="rounded-md px-1 py-0.5 hover:text-slate-700 hover:underline"
+				onclick={() => (tables = [])}>Fjern alle</button
+			>
+		</div>
+		{#if tables.length === 0}
+			<span class="text-slate-400" aria-live="polite">Velg minst én tabell</span>
+		{/if}
+	</div>
+</div>

@@ -321,7 +321,7 @@ Tester: auto: `new` → knapper, `learning` → numpad; overstyring respekteres;
 
 Manuelt: fysisk tastatur på desktop; iOS Safari åpner ikke native tastatur; svarområdet hopper ikke; `aria-live` leser verdi; reduced motion.
 
-### Fase 5 — `v2/phase-5: velg selv and uten klokke`
+### Fase 5 — `v2/phase-5: velg selv and uten klokke` ✅ ferdig
 
 Mål: manuelt tabellvalg (1–10 inkl. 10; 11–19 for stor) og antallsøkter på startskjermen; siste valg huskes per profil.
 

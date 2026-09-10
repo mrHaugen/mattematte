@@ -247,6 +247,28 @@ describe('hints', () => {
 	});
 });
 
+describe('manual table selection', () => {
+	it('never serves a fact outside the selected tables, across a whole session', () => {
+		let s = started({ mode: { kind: 'tables', tables: [7] }, limit: { kind: 'count', items: 15 } });
+		const seen = new Set<FactId>();
+		while (s.phase !== 'summary') {
+			seen.add(s.item!.id);
+			s = solve(s);
+		}
+		expect(seen.size).toBeGreaterThan(1);
+		for (const id of seen) {
+			const f = parseFactId(id);
+			expect(f.a === 7 || f.b === 7, id).toBe(true);
+		}
+	});
+
+	it('table 10 is a valid selection', () => {
+		const s = started({ mode: { kind: 'tables', tables: [10] } });
+		expect(s.item).not.toBeNull();
+		expect(parseFactId(s.item!.id).b).toBe(10);
+	});
+});
+
 describe('limits', () => {
 	it('timeUp ends the session from any phase', () => {
 		const s = reduce(started(), { type: 'timeUp', at: 9999 }, deps);
