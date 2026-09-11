@@ -83,11 +83,39 @@ describe('hints and worked lines', () => {
 
 	it('big table worked line walks through add-and-tack and ends with the product', () => {
 		const fact = parseFactId('b:13x17');
-		const s = strategyFor(fact, displayFor(fact, rng));
+		const s = strategyFor(fact, { left: 13, right: 17, symbol: '×', answer: 221, text: '13 × 17' });
 		expect(s.worked).toBe('13 + 7 = 20, 20 · 10 = 200, 3 · 7 = 21, 200 + 21 = 221');
 		for (const f of allFacts('big-multiplication')) {
 			const w = strategyFor(f, displayFor(f, rng)).worked;
 			expect(numbers(w).at(-1), f.id).toBe(f.product);
+		}
+	});
+
+	it('big table hints follow the order the child sees, and every step has a title', () => {
+		const fact = parseFactId('b:13x17');
+		const swapped = { left: 17, right: 13, symbol: '×' as const, answer: 221, text: '17 × 13' };
+		const steps = hintStepsFor(fact, swapped);
+		expect(steps.map((s) => (s.kind === 'text' ? s.text : ''))).toEqual([
+			'17 + 3 = 20',
+			'20 · 10 = 200',
+			'7 · 3 = 21',
+			'200 + 21 = ?'
+		]);
+		expect(steps.map((s) => (s.kind === 'text' ? s.title : ''))).toEqual([
+			'Legg til det siste sifferet',
+			'Gang med 10',
+			'Gang de siste sifrene',
+			'Legg sammen'
+		]);
+		for (const f of allFacts('big-multiplication')) {
+			for (const d of [displayFor(f, rng), displayFor(f, rng)]) {
+				const s = hintStepsFor(f, d);
+				const last = s.at(-1);
+				expect(last?.kind === 'text' && last.text.endsWith('= ?'), f.id).toBe(true);
+				// the four steps really add up to the product
+				const nums = s.map((x) => (x.kind === 'text' ? numbers(x.text) : []));
+				expect(nums[3][0] + nums[3][1], f.id).toBe(f.product);
+			}
 		}
 	});
 

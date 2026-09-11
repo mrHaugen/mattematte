@@ -15,23 +15,45 @@
 
 	const shown = $derived(steps.slice(0, revealed));
 	const next = $derived(revealed < steps.length ? steps[revealed] : null);
+	const numbered = $derived(steps.filter((step) => step.kind === 'text').length > 1);
 	const buttonLabel = $derived(
 		revealed === 0 ? '💡 Vis hint' : next?.kind === 'array' ? 'Vis bilde' : 'Neste hint'
 	);
 </script>
 
-<div class="flex flex-col items-center gap-3" translate="no">
+<div class="flex w-full flex-col items-center gap-3">
 	{#if shown.length > 0}
+		<!-- Visually secondary to the task: a tinted note with its own heading, so a hint line
+			 like "11 + 1 = 12" is never mistaken for the question the buttons answer. -->
 		<div
-			class="card flex w-full flex-col items-center gap-2 px-6 py-4 text-base font-semibold text-slate-500"
+			class="flex w-full flex-col gap-2 rounded-2xl border-2 border-violet-100 bg-violet-50/70 px-4 py-3 text-left"
+			aria-live="polite"
 		>
+			<div class="text-xs font-bold tracking-wide text-violet-500 uppercase">
+				💡 Slik kan du tenke
+			</div>
 			{#each shown as step, index (index)}
 				{#if step.kind === 'text'}
-					<div class="w-full text-left">
-						<span class="mr-2 font-extrabold text-violet-400">{index + 1}</span>{step.text}
+					<div class="flex items-start gap-2.5">
+						{#if numbered}
+							<span
+								class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-200 text-xs font-extrabold text-violet-700"
+								aria-hidden="true">{index + 1}</span
+							>
+						{/if}
+						<div class="min-w-0">
+							{#if step.title}
+								<div class="text-xs font-semibold text-slate-500">{step.title}</div>
+							{/if}
+							<div class="text-base font-bold text-slate-600 tabular-nums" translate="no">
+								{step.text}
+							</div>
+						</div>
 					</div>
 				{:else}
-					<DotArray array={step.array} />
+					<div class="flex justify-center">
+						<DotArray array={step.array} />
+					</div>
 				{/if}
 			{/each}
 		</div>

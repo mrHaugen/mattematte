@@ -2,8 +2,6 @@
 // worked line for the intro card and the error model, and a dot-array picture.
 // First matching rule wins; the matched factor is the strategy, the other is N.
 
-import { bigMultiplicationHintLines } from '#lib/components/utils.ts';
-
 import type { Fact, FactDisplay } from './facts';
 
 export type StrategyKey =
@@ -37,7 +35,8 @@ export interface Strategy {
 	array: ArraySpec | null;
 }
 
-export type HintStep = { kind: 'text'; text: string } | { kind: 'array'; array: ArraySpec };
+export type HintStep =
+	{ kind: 'text'; text: string; title?: string } | { kind: 'array'; array: ArraySpec };
 
 const RULES: readonly { key: StrategyKey; factor: number }[] = [
 	{ key: 'x1', factor: 1 },
@@ -140,7 +139,7 @@ function multiplicationStrategy(a: number, b: number): Strategy {
 /** Strategy for a fact as displayed. Squares keep a square hint but borrow the worked line. */
 export function strategyFor(fact: Fact, display: FactDisplay): Strategy {
 	if (fact.op === 'division') return divisionStrategy(display);
-	if (fact.op === 'big-multiplication') return bigStrategy(fact);
+	if (fact.op === 'big-multiplication') return bigStrategy(display);
 
 	const base = multiplicationStrategy(fact.a, fact.b);
 	// 3·3 … 9·9 (1, 2, 5 and 10 are covered by their own rules first)
@@ -173,23 +172,33 @@ function divisionStrategy(display: FactDisplay): Strategy {
 	};
 }
 
-function bigStrategy(fact: Fact): Strategy {
-	const lines = bigMultiplicationHintLines(fact.a, fact.b).map((l) => l.replace(/×/g, '·'));
+/**
+ * Add-and-tack for 11–19, in the order the child sees the task (17 · 13 → "17 + 3").
+ * The last step ends in "?" for the hint and in the product for the worked line.
+ */
+function bigSteps(left: number, right: number): { title: string; text: string }[] {
+	const added = left + (right % 10);
+	const tacked = added * 10;
+	const lastProduct = (left % 10) * (right % 10);
+	return [
+		{ title: 'Legg til det siste sifferet', text: `${left} + ${right % 10} = ${added}` },
+		{ title: 'Gang med 10', text: `${added} · 10 = ${tacked}` },
+		{ title: 'Gang de siste sifrene', text: `${left % 10} · ${right % 10} = ${lastProduct}` },
+		{ title: 'Legg sammen', text: `${tacked} + ${lastProduct} = ?` }
+	];
+}
+
+function bigStrategy(display: FactDisplay): Strategy {
+	const steps = bigSteps(display.left, display.right);
 	// "13 + 7 = 20, 20 · 10 = 200, 3 · 7 = 21, 200 + 21 = 221"
-	const worked = [
-		...lines.slice(0, -1),
-		lines[lines.length - 1].replace('?', String(fact.product))
-	].join(', ');
-	return { key: 'big', hint: lines[0], worked, array: null };
+	const worked = steps.map((step) => step.text.replace('?', String(display.answer))).join(', ');
+	return { key: 'big', hint: steps[0].text, worked, array: null };
 }
 
 /** The hint ladder for the drill: text first, then the picture; the big table has four text steps. */
 export function hintStepsFor(fact: Fact, display: FactDisplay): HintStep[] {
 	if (fact.op === 'big-multiplication') {
-		return bigMultiplicationHintLines(fact.a, fact.b).map((text) => ({
-			kind: 'text',
-			text: text.replace(/×/g, '·')
-		}));
+		return bigSteps(display.left, display.right).map((step) => ({ kind: 'text', ...step }));
 	}
 	const s = strategyFor(fact, display);
 	const steps: HintStep[] = [{ kind: 'text', text: s.hint }];
