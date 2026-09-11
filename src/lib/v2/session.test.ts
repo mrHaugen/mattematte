@@ -103,6 +103,28 @@ describe('start and intro', () => {
 	});
 });
 
+describe('big-table wizard intro', () => {
+	it('introDone marks the fact introducing and counts one item, like a copy', () => {
+		let s = started({ op: 'big-multiplication' }, freshRecords('big-multiplication'));
+		expect(s.phase).toBe('intro-show');
+		const id = s.item!.id;
+		s = reduce(s, { type: 'introDone', at: 4242 }, deps);
+		expect(s.phase).toBe('feedback');
+		expect(s.records[id].status).toBe('introducing');
+		expect(s.records[id].introducedAt).toBe(4242);
+		expect(s.stats.itemsDone).toBe(1);
+		s = reduce(s, cont(), deps);
+		expect(s.item!.id).toBe(id);
+		expect(s.phase).toBe('drill');
+	});
+
+	it('introDone is ignored outside intro-show', () => {
+		const s = started({ mode: { kind: 'tables', tables: [2] } }, learningRecords());
+		expect(s.phase).toBe('drill');
+		expect(reduce(s, { type: 'introDone', at: 1 }, deps)).toBe(s);
+	});
+});
+
 describe('drill', () => {
 	it('correct → feedback → continue → next item; stats and promotion tracked', () => {
 		let s = solve(started());

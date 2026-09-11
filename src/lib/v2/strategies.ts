@@ -175,12 +175,12 @@ function divisionStrategy(display: FactDisplay): Strategy {
 
 function bigStrategy(fact: Fact): Strategy {
 	const lines = bigMultiplicationHintLines(fact.a, fact.b).map((l) => l.replace(/×/g, '·'));
-	return {
-		key: 'big',
-		hint: lines[0],
-		worked: `${fact.a} · ${fact.b} = ${fact.product}`,
-		array: null
-	};
+	// "13 + 7 = 20, 20 · 10 = 200, 3 · 7 = 21, 200 + 21 = 221"
+	const worked = [
+		...lines.slice(0, -1),
+		lines[lines.length - 1].replace('?', String(fact.product))
+	].join(', ');
+	return { key: 'big', hint: lines[0], worked, array: null };
 }
 
 /** The hint ladder for the drill: text first, then the picture; the big table has four text steps. */

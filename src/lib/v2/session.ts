@@ -104,6 +104,8 @@ export type SessionEvent =
 	| { type: 'hint'; at: number }
 	/** intro-show → intro-copy ("Jeg er klar") */
 	| { type: 'ready' }
+	/** the big-table wizard finished all steps: counts as the intro copy */
+	| { type: 'introDone'; at: number }
 	/** UI timers after feedback (550 ms) and error-model (1500 ms) */
 	| { type: 'continue'; at: number }
 	| { type: 'timeUp'; at: number };
@@ -179,6 +181,7 @@ export function reduce(state: SessionState, event: SessionEvent, deps: SessionDe
 					item: reshuffled(state.item, deps)
 				};
 			}
+			if (event.type === 'introDone') return introduced(state, event.at, deps);
 			return state;
 
 		case 'intro-copy':
@@ -301,17 +304,23 @@ function answerIntroCopy(
 	if (event.value !== item.display.answer) {
 		return { ...state, phase: 'intro-show', feedbackText: INTRO_RETRY_TEXT };
 	}
-	const next: SessionState = {
+	return introduced(state, event.at, deps);
+}
+
+/** The worked fact has been copied (or the wizard completed): new → introducing, one item done. */
+function introduced(state: SessionState, at: number, deps: SessionDeps): SessionState {
+	const item = state.item;
+	if (!item) return state;
+	return {
 		...state,
 		records: {
 			...state.records,
-			[item.id]: markIntroduced(state.records[item.id], item.index, event.at)
+			[item.id]: markIntroduced(state.records[item.id], item.index, at)
 		},
 		stats: { ...state.stats, itemsDone: state.stats.itemsDone + 1 },
 		feedbackText: randomMessage(correctMessages, deps.rng),
 		phase: 'feedback'
 	};
-	return next;
 }
 
 function answerDrill(

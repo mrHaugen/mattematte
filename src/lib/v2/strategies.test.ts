@@ -81,6 +81,16 @@ describe('hints and worked lines', () => {
 		}
 	});
 
+	it('big table worked line walks through add-and-tack and ends with the product', () => {
+		const fact = parseFactId('b:13x17');
+		const s = strategyFor(fact, displayFor(fact, rng));
+		expect(s.worked).toBe('13 + 7 = 20, 20 · 10 = 200, 3 · 7 = 21, 200 + 21 = 221');
+		for (const f of allFacts('big-multiplication')) {
+			const w = strategyFor(f, displayFor(f, rng)).worked;
+			expect(numbers(w).at(-1), f.id).toBe(f.product);
+		}
+	});
+
 	it('big table uses the four add-and-tack lines and no picture', () => {
 		const fact = parseFactId('b:13x17');
 		const d = displayFor(fact, rng);

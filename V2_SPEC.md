@@ -341,7 +341,7 @@ Tester: celle (3,7) og (7,3) deler status; statusteller summerer til 55; anbefal
 
 Manuelt: grid ved 380 px (celler ≥ 30 px); detalj viser «Snitt 2,4 s» og siste resultater ✓/✗; nullstill spør «Er du sikker?» og tømmer bare den operasjonen.
 
-### Fase 7 — `v2/phase-7: den store tabellen`
+### Fase 7 — `v2/phase-7: den store tabellen` ✅ ferdig
 
 Mål: 11–19 på samme pipeline: sti 11, 12, 15, 13, …; `BigIntro` som intro-steg; stor-tabell-distraktorer; hint-stige i drill; fremgangsfane; Velg selv 11–19.
 

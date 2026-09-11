@@ -4,6 +4,7 @@
 	import BackButton from '#lib/components/BackButton.svelte';
 	import Modal from '#lib/components/Modal.svelte';
 	import AnswerChoices from '#lib/v2/components/AnswerChoices.svelte';
+	import BigIntro from '#lib/v2/components/BigIntro.svelte';
 	import ErrorModel from '#lib/v2/components/ErrorModel.svelte';
 	import FactPrompt from '#lib/v2/components/FactPrompt.svelte';
 	import HintPanel from '#lib/v2/components/HintPanel.svelte';
@@ -138,7 +139,15 @@
 		{/if}
 
 		<div class="flex min-h-[280px] flex-col items-center">
-			{#if item && strategy && phase === 'intro-show'}
+			{#if item && phase === 'intro-show' && config.op === 'big-multiplication'}
+				<!-- The big table is introduced step by step; finishing the wizard counts as the copy -->
+				{#key item.index}
+					<BigIntro
+						fact={item.fact}
+						onfinished={() => dispatch({ type: 'introDone', at: Date.now() })}
+					/>
+				{/key}
+			{:else if item && strategy && phase === 'intro-show'}
 				<IntroCard
 					display={item.display}
 					{strategy}
