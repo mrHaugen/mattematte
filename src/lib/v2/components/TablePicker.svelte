@@ -37,7 +37,7 @@
 				{table}
 				{#if hint}
 					<span
-						class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-sky-500 px-1.5 text-[0.6rem] leading-4 font-bold whitespace-nowrap text-white"
+						class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-sky-700 px-1.5 text-[0.6rem] leading-4 font-bold whitespace-nowrap text-white"
 						aria-hidden="true">Anbefalt</span
 					>
 				{/if}
@@ -58,7 +58,7 @@
 			>
 		</div>
 		{#if tables.length === 0}
-			<span class="text-slate-400" aria-live="polite">Velg minst én tabell</span>
+			<span class="text-slate-500" aria-live="polite">Velg minst én tabell</span>
 		{/if}
 	</div>
 </div>

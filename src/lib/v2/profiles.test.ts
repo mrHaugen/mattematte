@@ -4,7 +4,11 @@ import {
 	activeProfile,
 	createProfile,
 	deleteProfile,
+	ensureProfile,
 	loadProfiles,
+	PROFILE_EMOJIS,
+	profileLabel,
+	renameProfile,
 	setActiveProfile
 } from './profiles';
 import { freshOperationState, keys, memoryStorage, saveOperationState } from './storage';
@@ -49,6 +53,32 @@ describe('profiles', () => {
 		state = deleteProfile(s, b.id);
 		expect(state.activeId).toBeNull();
 		expect(state.profiles).toEqual([]);
+	});
+
+	it('ensureProfile gives a fresh device one unnamed profile and leaves everything else alone', () => {
+		const s = memoryStorage();
+		const state = ensureProfile(s, idGen, 100, () => 0.99);
+		expect(state.profiles).toHaveLength(1);
+		const p = activeProfile(state)!;
+		expect(p.name).toBe('');
+		expect(p.emoji).toBe(PROFILE_EMOJIS.at(-1));
+		expect(profileLabel(p)).toBe('deg');
+		// idempotent
+		expect(ensureProfile(s, idGen, 200, () => 0)).toEqual(state);
+		// a device with profiles but none active gets the first one
+		setActiveProfile(s, null);
+		expect(ensureProfile(s, idGen, 300, () => 0).activeId).toBe(p.id);
+		expect(loadProfiles(s).profiles).toHaveLength(1);
+	});
+
+	it('renameProfile trims the name, keeps the id and ignores unknown ids', () => {
+		const s = memoryStorage();
+		const p = createProfile(s, '', '🦊', idGen, 100);
+		let state = renameProfile(s, p.id, '  Ada ', '🐼');
+		expect(state.profiles).toEqual([{ ...p, name: 'Ada', emoji: '🐼' }]);
+		expect(profileLabel(state.profiles[0])).toBe('Ada');
+		state = renameProfile(s, 'nope', 'Bo', '🐸');
+		expect(state.profiles[0].name).toBe('Ada');
 	});
 
 	it('drops a stale activeId when loading', () => {

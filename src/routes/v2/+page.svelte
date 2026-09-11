@@ -27,16 +27,20 @@
 	];
 </script>
 
+<svelte:head>
+	<title>mattematte.no</title>
+</svelte:head>
+
 <div class="flex w-full max-w-sm flex-col text-center">
 	<div class="mb-8" translate="no">
 		<div class="text-4xl font-extrabold tracking-tight">
-			matte<span class="text-emerald-500">matte</span><span class="text-slate-400">.no</span>
+			matte<span class="text-emerald-500">matte</span><span class="text-slate-500">.no</span>
 			<span
 				class="ml-1 inline-block -translate-y-4 rounded-full bg-emerald-100 px-2 py-0.5 align-middle text-xs font-bold text-emerald-700"
 				>v2</span
 			>
 		</div>
-		<div class="mt-1 text-sm font-semibold text-slate-400">Bli knallgod i gangetabellen!</div>
+		<div class="mt-1 text-sm font-semibold text-slate-500">Bli knallgod i gangetabellen!</div>
 	</div>
 
 	<h1 class="mb-4 text-lg font-bold text-slate-600">Hva vil du øve på?</h1>
@@ -55,7 +59,7 @@
 				<span class="flex-1">
 					<span class="block text-lg font-bold">{operation.name}</span>
 					{#if operation.sub}
-						<span class="block text-xs font-semibold text-slate-400">{operation.sub}</span>
+						<span class="block text-xs font-semibold text-slate-600">{operation.sub}</span>
 					{/if}
 				</span>
 				<svg
@@ -87,7 +91,7 @@
 	</div>
 </div>
 
-<div class="fixed bottom-0 flex flex-col gap-1 py-5 text-center text-sm text-slate-400">
+<div class="fixed bottom-0 flex flex-col gap-1 py-5 text-center text-sm text-slate-500">
 	<span>Alt lagres bare på denne enheten</span>
 	<a
 		class="font-semibold underline decoration-slate-300 underline-offset-4 hover:text-slate-600"

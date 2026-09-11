@@ -2,11 +2,12 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import BackButton from '#lib/components/BackButton.svelte';
+	import BackButton from '#lib/v2/components/BackButton.svelte';
 	import { app } from '#lib/v2/app.svelte.ts';
 	import FactDetail from '#lib/v2/components/FactDetail.svelte';
 	import ProgressGrid from '#lib/v2/components/ProgressGrid.svelte';
 	import { isOperation, OPERATIONS, type FactId, type Operation } from '#lib/v2/facts.ts';
+	import { profileLabel } from '#lib/v2/profiles.ts';
 	import { gridFor, statusCounts, type ProgressCell } from '#lib/v2/progress.ts';
 	import { loadOperationState, resetOperation } from '#lib/v2/storage.ts';
 
@@ -61,6 +62,10 @@
 	const selected = 'border-emerald-500 bg-emerald-50 text-emerald-700 hover:bg-emerald-50';
 </script>
 
+<svelte:head>
+	<title>Fremgang · mattematte.no</title>
+</svelte:head>
+
 <BackButton url="/v2" />
 
 <div class="max-h-svh w-full max-w-sm overflow-y-auto pt-12 pb-3 roomy:py-0">
@@ -108,7 +113,7 @@
 			{#if selectedCell}
 				<FactDetail cell={selectedCell} {op} />
 			{:else}
-				<p class="text-center text-sm font-semibold text-slate-400">
+				<p class="text-center text-sm font-semibold text-slate-500">
 					Trykk på en rute for å se detaljer
 				</p>
 			{/if}
@@ -118,7 +123,7 @@
 			<h2 class="mb-2 text-sm font-bold text-slate-500">Nullstill</h2>
 			{#if confirming}
 				<p class="mb-3 text-sm font-semibold text-slate-600">
-					Er du sikker? Alt for {TAB_NAMES[op]} slettes for {profile.name}.
+					Er du sikker? Alt for {TAB_NAMES[op]} slettes for {profileLabel(profile)}.
 				</p>
 				<div class="grid grid-cols-2 gap-2">
 					<button

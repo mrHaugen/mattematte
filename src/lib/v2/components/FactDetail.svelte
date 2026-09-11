@@ -7,6 +7,11 @@
 	let { cell, op }: { cell: ProgressCell; op: Operation } = $props();
 
 	const product = $derived(cell.a * cell.b);
+	const spoken = $derived(
+		op === 'division'
+			? `${product} delt på ${cell.b} er ${cell.a}`
+			: `${cell.a} ganger ${cell.b} er ${product}`
+	);
 	const stats = $derived([
 		{ label: 'Snitt', value: formatThinkTime(cell.record.avgThinkMs) },
 		{ label: 'Forsøk', value: String(cell.record.attempts) },
@@ -20,15 +25,18 @@
 <div class="flex flex-col gap-3" translate="no">
 	<div class="flex items-center justify-between gap-3">
 		<div class="text-2xl font-extrabold tracking-wide tabular-nums">
-			{#if op === 'division'}
-				{product} <span class="text-slate-400">:</span>
-				{cell.b}
-				<span class="text-slate-400">=</span> <span class="text-emerald-500">{cell.a}</span>
-			{:else}
-				{cell.a} <span class="text-slate-400">·</span>
-				{cell.b}
-				<span class="text-slate-400">=</span> <span class="text-emerald-500">{product}</span>
-			{/if}
+			<span aria-hidden="true">
+				{#if op === 'division'}
+					{product} <span class="text-slate-500">:</span>
+					{cell.b}
+					<span class="text-slate-500">=</span> <span class="text-emerald-600">{cell.a}</span>
+				{:else}
+					{cell.a} <span class="text-slate-500">·</span>
+					{cell.b}
+					<span class="text-slate-500">=</span> <span class="text-emerald-600">{product}</span>
+				{/if}
+			</span>
+			<span class="sr-only">{spoken}</span>
 		</div>
 		<span class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold {STATUS_PILL[cell.status]}">
 			{STATUS_LABEL[cell.status]}
@@ -46,11 +54,11 @@
 			<dt class="font-semibold text-slate-500">Sist</dt>
 			<dd class="flex gap-1.5 font-extrabold">
 				{#if recent.length === 0}
-					<span class="text-slate-400">–</span>
+					<span class="text-slate-500">–</span>
 				{:else}
 					{#each recent as result, index (`${result.at}-${index}`)}
 						<span
-							class={result.ok ? 'text-emerald-500' : 'text-rose-400'}
+							class={result.ok ? 'text-emerald-700' : 'text-rose-700'}
 							role="img"
 							aria-label={result.ok ? 'riktig' : 'bom'}>{result.ok ? '✓' : '✗'}</span
 						>

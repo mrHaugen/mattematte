@@ -9,8 +9,8 @@ Avvik fra det opprinnelige utkastet:
 
 - v2 bygges under ruten `/v2` på `main`, ikke på en egen gren.
 - Automatisk læringssti er hovedinngang; tabellvalg er sekundært.
-- Svarmåte følger mestring (knapper for nye fakta, numpad når faktaet er
-  `learning`/`known`); numpad er ikke en valgfri fase 6.
+- Svarmåte følger mestring (svaralternativer til faktaet er svart riktig to
+  ganger på rad uten hint, deretter numpad); numpad er ikke en valgfri fase 6.
 - Nye fakta introduseres eksplisitt (vis → dekk til → skriv inn) før drill.
 - Deling deler kanonisk record med gangefaktaet («faktatrekant»), men har egen
   sti og egen fremgang.
@@ -24,18 +24,18 @@ v2 bygges under ruten `/v2` på `main`, helt adskilt fra v1 (ruter, komponenter 
 
 ### Beslutninger tatt med Brage (bindende)
 
-| Tema      | Valg                                                                                                                                                               |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Omfang    | Alt: gange 1–10, dele, og den store tabellen 11–19                                                                                                                 |
-| Inngang   | Automatisk læringssti («Øv») som hovedvalg; «Velg selv» (tabellvalg) sekundært                                                                                     |
-| Svarmåte  | Automatisk etter mestring: 3 knapper for `new`/`introducing`, numpad for `learning`/`known`. Overstyring i innstillinger (auto / alltid knapper / alltid tastatur) |
-| Nye fakta | Eksplisitt introduksjon (vis ferdig utregnet + strategi + prikkebilde → dekk til → barnet skriver inn) før drill                                                   |
-| Feil svar | Modellering: vis hele faktaet, barnet skriver det inn (teller ikke som bevis), faktaet kommer igjen 2–4 oppgaver senere                                            |
-| Øktform   | Tid (som i dag, standard) + «uten klokke» med fast antall (10/20)                                                                                                  |
-| Profiler  | Enkle lokale profiler (navn + emoji) i localStorage, ingen kontoer                                                                                                 |
-| Deling    | Egen sti og egen fremgang, samme familierekkefølge, hint peker mot gangefaktaet                                                                                    |
-| Gren      | Direkte på `main`, commits prefikset `v2/phase-N:`                                                                                                                 |
-| Ikke-mål  | Kontoer/sync/server, lyd, endre visuelt design                                                                                                                     |
+| Tema      | Valg                                                                                                                                                                                                                                               |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Omfang    | Alt: gange 1–10, dele, og den store tabellen 11–19                                                                                                                                                                                                 |
+| Inngang   | Automatisk læringssti («Øv») som hovedvalg; «Velg selv» (tabellvalg) sekundært                                                                                                                                                                     |
+| Svarmåte  | Automatisk etter mestring: 3 svaralternativer til de to siste scorede svarene er riktige (`NEARLY_KNOWN_STREAK`), deretter numpad; ett feil svar gir alternativene tilbake. Overstyring i innstillinger (auto / alltid flervalg / alltid tastatur) |
+| Nye fakta | Eksplisitt introduksjon (vis ferdig utregnet + strategi + prikkebilde → dekk til → barnet skriver inn) før drill                                                                                                                                   |
+| Feil svar | Modellering: vis hele faktaet, barnet skriver det inn (teller ikke som bevis), faktaet kommer igjen 2–4 oppgaver senere                                                                                                                            |
+| Øktform   | Tid (som i dag, standard) + «uten klokke» med fast antall (10/20)                                                                                                                                                                                  |
+| Profiler  | Enkle lokale profiler (navn + emoji) i localStorage, ingen kontoer. Ingen oppsett: første besøk får en navnløs spiller, navn kan gis senere                                                                                                        |
+| Deling    | Egen sti og egen fremgang, samme familierekkefølge, hint peker mot gangefaktaet                                                                                                                                                                    |
+| Gren      | Direkte på `main`, commits prefikset `v2/phase-N:`                                                                                                                                                                                                 |
+| Ikke-mål  | Kontoer/sync/server, lyd, endre visuelt design                                                                                                                                                                                                     |
 
 ---
 
@@ -206,10 +206,10 @@ Alle blobs bærer `v`. Inkompatibel endring → bump `SCHEMA_VERSION`; loaders r
 ```
 src/params/v2op.ts                        matcher: OPERATIONS.includes(param)
 src/routes/v2/+layout.ts                  export const ssr = false; prerender = false
-src/routes/v2/+layout.svelte              kopi av (app)-shellet + init storage/profil, purgeOtherVersions(),
-                                          profil-chip → /v2/profil, redirect til /v2/profil uten aktiv profil
+src/routes/v2/+layout.svelte              kopi av (app)-shellet + init storage/profil (ensureProfile: det finnes
+                                          alltid en aktiv spiller), purgeOtherVersions(), profil-chip → /v2/profil
 src/routes/v2/+page.svelte                forside: tre operasjonskort, lenker «Fremgang», «Innstillinger»
-src/routes/v2/profil/+page.svelte         «Hvem øver i dag?» — liste, opprett (navn + emoji), slett
+src/routes/v2/profil/+page.svelte         «Hva heter du?» — navn + figur for aktiv spiller, bytt, legg til, slett
 src/routes/v2/[op=v2op]/+page.svelte      startskjerm: «Øv» | «Velg selv» (tabellgrid), øktform tid | uten klokke, «Start»
 src/routes/v2/[op=v2op]/okt/+page.svelte  økt: leser search params, rendrer <Session>
 src/routes/v2/fremgang/+page.svelte       fremgangsgrid, faner per operasjon, detalj, nullstill per operasjon
@@ -351,7 +351,7 @@ Tester: stor intro fullført markerer introducing; stor drill-feil modellerer me
 
 Manuelt: bom på veiviser-steg viser riktig verdi og går videre; hint-stige 1–4; numpad tar 3 siffer (361).
 
-### Fase 8 — `v2/phase-8: polish, a11y, docs`
+### Fase 8 — `v2/phase-8: polish, a11y, docs` ✅ ferdig
 
 Mål: `aria-live`-regioner (én polite for feedback + tastet verdi; ikke assertive på hele prompten), fokus etter fasebytte, reduced-motion-gjennomgang, 380 px på alle ruter, norsk tekstgjennomgang (aldri «feil»), fotnote «Alt lagres bare på denne enheten», README/CLAUDE.md endelig. Eventuell lenke fra v1 `/om` til `/v2` kun hvis Brage vil.
 
@@ -381,3 +381,21 @@ Mål: `aria-live`-regioner (én polite for feedback + tastet verdi; ikke asserti
 - «En gang til» på samme URL remounter ikke; bruk `{#key}`.
 - Timere må ryddes ved navigasjon for å unngå dispatch inn i summary-state.
 - Delingsmodellen (faktatrekant) avviker fra V2_SPEC 3.4; synliggjøres i fase 1-commit.
+
+## Neste steg etter fase 8
+
+Alle åtte faser er ferdige. v2 er klar for utprøving på mattematte.no/v2.
+
+1. **Prøv med barn**, gjerne også noen som strever med matte. Se etter om
+   introduksjonen, feilmodelleringen og hintene blir forstått, og om økten
+   føles for lang eller for kort.
+2. **Test med skjermleser på ekte enheter** (VoiceOver på iPhone, TalkBack på
+   Android). Annonseringer og fokus er verifisert i Chrome, men ikke med en
+   faktisk skjermleser.
+3. **Migrer v1 til v2** når utprøvingen er god: la `/` og v1-rutene sende til
+   `/v2`, flytt v2 opp til roten, og fjern v1-koden. v1-nøklene i localStorage
+   kan ligge urørt; v2 bruker egne nøkler.
+4. **Rydd i det delte oppsettet ved migrering**: `.btn-primary` i
+   `src/app.css` har for svak kontrast (hvit på emerald-500, 2,5:1). v2
+   overstyrer den i sin layout; ved migrering bør overstyringen flyttes inn i
+   `app.css`. Vurder også `lang="nb"` i `src/app.html`.

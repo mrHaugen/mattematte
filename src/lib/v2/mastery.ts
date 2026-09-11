@@ -113,21 +113,23 @@ export function applyAttempt(r: FactRecord, a: Attempt, itemIndex: number): Fact
 			: MASTERY.EMA_ALPHA * a.thinkMs + (1 - MASTERY.EMA_ALPHA) * r.avgThinkMs;
 
 	let status: Status = r.status === 'new' || r.status === 'introducing' ? 'learning' : r.status;
-	if (status === 'learning' && streakOk(recent) && avgThinkMs < MASTERY.KNOWN_MAX_THINK_MS) {
+	if (
+		status === 'learning' &&
+		hasStreak(recent, MASTERY.KNOWN_STREAK) &&
+		avgThinkMs < MASTERY.KNOWN_MAX_THINK_MS
+	) {
 		status = 'known';
 	}
 
 	return { ...base, recent, avgThinkMs, attempts: r.attempts + 1, status };
 }
 
-function streakOk(recent: RecentResult[]): boolean {
-	if (recent.length < MASTERY.KNOWN_STREAK) return false;
-	return recent.slice(-MASTERY.KNOWN_STREAK).every((x) => x.ok);
+/** The last n scored results are all correct. Hinted answers are not scored, so a streak is unaided. */
+export function hasStreak(recent: RecentResult[], n: number): boolean {
+	return recent.length >= n && recent.slice(-n).every((x) => x.ok);
 }
 
 /** A learning fact whose last NEARLY_KNOWN_STREAK scored results are correct. */
 export function isNearlyKnown(r: FactRecord): boolean {
-	if (r.status !== 'learning') return false;
-	if (r.recent.length < MASTERY.NEARLY_KNOWN_STREAK) return false;
-	return r.recent.slice(-MASTERY.NEARLY_KNOWN_STREAK).every((x) => x.ok);
+	return r.status === 'learning' && hasStreak(r.recent, MASTERY.NEARLY_KNOWN_STREAK);
 }

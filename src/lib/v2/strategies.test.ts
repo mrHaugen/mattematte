@@ -55,6 +55,31 @@ describe('hints and worked lines', () => {
 		}
 	});
 
+	it('the derivation is a title in words and one calculation per line', () => {
+		for (const op of ['multiplication', 'division', 'big-multiplication'] as const) {
+			for (const fact of allFacts(op)) {
+				const d = displayFor(fact, rng);
+				const s = strategyFor(fact, d);
+				expect(s.title, fact.id).not.toContain('=');
+				expect(s.steps.length, fact.id).toBeGreaterThan(0);
+				for (const step of s.steps) {
+					expect(step.split('=').length, `${fact.id}: ${step}`).toBe(2);
+				}
+				expect(numbers(s.steps.at(-1) ?? '').at(-1), fact.id).toBe(d.answer);
+				expect(s.worked).toBe(`${s.title}: ${s.steps.join(', ')}`);
+			}
+		}
+		const two = strategyFor(parseFactId('m:2x8'), {
+			left: 8,
+			right: 2,
+			symbol: '×',
+			answer: 16,
+			text: '8 × 2'
+		});
+		expect(two.title).toBe('Dobbelt');
+		expect(two.steps).toEqual(['8 + 8 = 16']);
+	});
+
 	it('the array shows exactly the product once ghost rows are removed', () => {
 		for (const fact of allFacts('multiplication')) {
 			const s = strategyFor(fact, displayFor(fact, rng));
@@ -84,7 +109,8 @@ describe('hints and worked lines', () => {
 	it('big table worked line walks through add-and-tack and ends with the product', () => {
 		const fact = parseFactId('b:13x17');
 		const s = strategyFor(fact, { left: 13, right: 17, symbol: '×', answer: 221, text: '13 × 17' });
-		expect(s.worked).toBe('13 + 7 = 20, 20 · 10 = 200, 3 · 7 = 21, 200 + 21 = 221');
+		expect(s.worked).toBe('Steg for steg: 13 + 7 = 20, 20 · 10 = 200, 3 · 7 = 21, 200 + 21 = 221');
+		expect(s.steps).toEqual(['13 + 7 = 20', '20 · 10 = 200', '3 · 7 = 21', '200 + 21 = 221']);
 		for (const f of allFacts('big-multiplication')) {
 			const w = strategyFor(f, displayFor(f, rng)).worked;
 			expect(numbers(w).at(-1), f.id).toBe(f.product);
@@ -130,8 +156,36 @@ describe('hints and worked lines', () => {
 		expect(last?.kind === 'text' && last.text.endsWith('= ?')).toBe(true);
 	});
 
-	it('small facts get a text step and then the picture', () => {
-		const fact = parseFactId('m:6x8');
+	it('small facts get the strategy, its calculations with the answer hidden, then the picture', () => {
+		const fact = parseFactId('m:5x6');
+		const d = { left: 6, right: 5, symbol: '×' as const, answer: 30, text: '6 × 5' };
+		const steps = hintStepsFor(fact, d);
+		expect(steps.map((s) => (s.kind === 'text' ? s.text : s.kind))).toEqual([
+			'Halvparten av 10 · 6',
+			'10 · 6 = 60',
+			'60 : 2 = ?',
+			'array'
+		]);
+		// no numbering: only the big table titles its steps
+		expect(steps.every((s) => s.kind !== 'text' || s.title === undefined)).toBe(true);
+	});
+
+	it('the calculations in the ladder never contain the answer (except ×1, where it is a factor)', () => {
+		for (const fact of allFacts('multiplication')) {
+			for (const d of [displayFor(fact, rng), displayFor(fact, rng)]) {
+				const steps = hintStepsFor(fact, d);
+				const x1 = strategyFor(fact, d).key === 'x1';
+				const texts = steps.flatMap((s) => (s.kind === 'text' ? [s.text] : []));
+				expect(texts.length, fact.id).toBe(1 + strategyFor(fact, d).steps.length);
+				expect(texts.at(-1), fact.id).toMatch(/= \?$/);
+				if (x1) continue;
+				for (const text of texts) expect(numbers(text), text).not.toContain(fact.product);
+			}
+		}
+	});
+
+	it('division keeps to the hint and the picture, since its lines contain the quotient', () => {
+		const fact = parseFactId('d:4x7');
 		const steps = hintStepsFor(fact, displayFor(fact, rng));
 		expect(steps.map((s) => s.kind)).toEqual(['text', 'array']);
 	});
@@ -143,7 +197,7 @@ describe('glyphs', () => {
 			for (const fact of allFacts(op)) {
 				const d = displayFor(fact, rng);
 				const s = strategyFor(fact, d);
-				expect(s.hint + s.worked).not.toContain('×');
+				expect(s.hint + s.title + s.steps.join() + s.worked).not.toContain('×');
 				for (const step of hintStepsFor(fact, d)) {
 					if (step.kind === 'text') expect(step.text).not.toContain('×');
 				}

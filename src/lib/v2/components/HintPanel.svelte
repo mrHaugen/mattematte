@@ -1,5 +1,6 @@
 <script lang="ts">
 	import DotArray from '#lib/v2/components/DotArray.svelte';
+	import { spokenText } from '#lib/v2/spoken.ts';
 	import type { HintStep } from '#lib/v2/strategies.ts';
 
 	let {
@@ -15,7 +16,9 @@
 
 	const shown = $derived(steps.slice(0, revealed));
 	const next = $derived(revealed < steps.length ? steps[revealed] : null);
-	const numbered = $derived(steps.filter((step) => step.kind === 'text').length > 1);
+	// Titled steps (the big table's) are numbered; a strategy and its calculations read as one
+	// derivation, like the error card, and are not.
+	const numbered = $derived(steps.filter((step) => step.kind === 'text' && step.title).length > 1);
 	const buttonLabel = $derived(
 		revealed === 0 ? '💡 Vis hint' : next?.kind === 'array' ? 'Vis bilde' : 'Neste hint'
 	);
@@ -26,36 +29,39 @@
 		<!-- Visually secondary to the task: a tinted note with its own heading, so a hint line
 			 like "11 + 1 = 12" is never mistaken for the question the buttons answer. -->
 		<div
-			class="flex w-full flex-col gap-2 rounded-2xl border-2 border-violet-100 bg-violet-50/70 px-4 py-3 text-left"
+			class="flex w-full flex-col gap-2 rounded-2xl border-2 border-violet-100 bg-violet-50/70 px-4 py-3 text-center"
 			aria-live="polite"
 		>
-			<div class="text-xs font-bold tracking-wide text-violet-500 uppercase">
+			<div class="text-xs font-bold tracking-wide text-violet-700 uppercase">
 				💡 Slik kan du tenke
 			</div>
-			{#each shown as step, index (index)}
-				{#if step.kind === 'text'}
-					<div class="flex items-start gap-2.5">
+			<!-- One grid for all steps, so the number badges line up in a column while the
+				 whole block, and the text within it, stays centred. -->
+			<div class="mx-auto grid w-fit grid-cols-[auto_1fr] items-start gap-x-2.5 gap-y-2">
+				{#each shown as step, index (index)}
+					{#if step.kind === 'text'}
 						{#if numbered}
 							<span
-								class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-200 text-xs font-extrabold text-violet-700"
+								class="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-violet-200 text-xs font-extrabold text-violet-700"
 								aria-hidden="true">{index + 1}</span
 							>
 						{/if}
-						<div class="min-w-0">
+						<div class="min-w-0" class:col-span-2={!numbered}>
 							{#if step.title}
-								<div class="text-xs font-semibold text-slate-500">{step.title}</div>
+								<div class="text-xs font-semibold text-slate-600">{step.title}</div>
 							{/if}
 							<div class="text-base font-bold text-slate-600 tabular-nums" translate="no">
-								{step.text}
+								<span aria-hidden="true">{step.text}</span>
+								<span class="sr-only">{spokenText(step.text)}</span>
 							</div>
 						</div>
-					</div>
-				{:else}
-					<div class="flex justify-center">
-						<DotArray array={step.array} />
-					</div>
-				{/if}
-			{/each}
+					{:else}
+						<div class="col-span-2 flex justify-center">
+							<DotArray array={step.array} />
+						</div>
+					{/if}
+				{/each}
+			</div>
 		</div>
 	{/if}
 	{#if next}

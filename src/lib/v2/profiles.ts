@@ -1,4 +1,6 @@
-// Simple local profiles so siblings can share a device. No accounts, no server.
+// Simple local profiles so siblings can share a device. No accounts, no server, and no sign-up:
+// the first visit gets an unnamed profile, so a whole class can start without a teacher going
+// from desk to desk. A name is something a profile can be given later.
 
 import { keys, readVersioned, writeJson, SCHEMA_VERSION, type StorageAdapter } from './storage';
 
@@ -44,7 +46,7 @@ export function loadProfiles(storage: StorageAdapter): ProfilesState {
 	return { v: SCHEMA_VERSION, profiles, activeId };
 }
 
-export function saveProfiles(storage: StorageAdapter, state: ProfilesState): void {
+function saveProfiles(storage: StorageAdapter, state: ProfilesState): void {
 	writeJson(storage, keys.profiles(), { ...state, v: SCHEMA_VERSION });
 }
 
@@ -64,6 +66,44 @@ export function createProfile(
 		activeId: profile.id
 	});
 	return profile;
+}
+
+/**
+ * Makes sure there is an active profile: creates an unnamed one with a random figure when the
+ * device has none, or activates the first when none is active. Idempotent.
+ */
+export function ensureProfile(
+	storage: StorageAdapter,
+	idGen: () => string,
+	now: number,
+	rng: () => number
+): ProfilesState {
+	const state = loadProfiles(storage);
+	if (activeProfile(state)) return state;
+	if (state.profiles.length > 0) return setActiveProfile(storage, state.profiles[0].id);
+	const emoji = PROFILE_EMOJIS[Math.floor(rng() * PROFILE_EMOJIS.length)];
+	createProfile(storage, '', emoji, idGen, now);
+	return loadProfiles(storage);
+}
+
+export function renameProfile(
+	storage: StorageAdapter,
+	id: string,
+	name: string,
+	emoji: string
+): ProfilesState {
+	const state = loadProfiles(storage);
+	const next = {
+		...state,
+		profiles: state.profiles.map((p) => (p.id === id ? { ...p, name: name.trim(), emoji } : p))
+	};
+	saveProfiles(storage, next);
+	return next;
+}
+
+/** What to call a profile in running text; an unnamed one is simply "deg". */
+export function profileLabel(profile: Profile): string {
+	return profile.name || 'deg';
 }
 
 export function setActiveProfile(storage: StorageAdapter, id: string | null): ProfilesState {

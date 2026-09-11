@@ -30,6 +30,22 @@ Svelte 5 runes + Tailwind 4 + vitest. Package manager is pnpm.
 - Respect `prefers-reduced-motion` for any new animation.
 - Mobile first; everything must work at ~380px width.
 
+## Accessibility (v2)
+
+- Math glyphs the child sees (`·`, `:`, `=`) are `aria-hidden` with an
+  sr-only twin from `src/lib/v2/spoken.ts` ("6 ganger 8").
+- The session has one polite live region fed by `announcementFor`; do not add
+  competing live regions.
+- Never put `aria-hidden` around a link or button. Use
+  `src/lib/v2/components/BackButton.svelte`, not v1's.
+- Small text on white is at least `text-slate-500`. `.btn-primary` contrast
+  is fixed by an override scoped to `.v2-shell` in the v2 layout, because
+  `src/app.css` is shared with v1.
+- Every v2 route sets its own `<title>`; the root layout only renders the
+  default title outside `/v2`.
+- After a phase change that removes the focused element, the session moves
+  focus to the next thing to act on (only if focus fell back to `<body>`).
+
 ## Tooling
 
 - Svelte MCP server (plugin `svelte`): run `svelte-autofixer` on every new or
@@ -49,9 +65,12 @@ Svelte 5 runes + Tailwind 4 + vitest. Package manager is pnpm.
 - v2 is built under the route `/v2` (`src/routes/v2/`, `src/lib/v2/`) on
   `main`. v1 routes, components and localStorage keys stay untouched until
   v2 is proven and migrated.
-- Work follows `V2_SPEC.md` phase by phase. Before starting a phase: read the
+- All eight v2 phases are done (Sept 2026); next steps are listed at the end
+  of `V2_SPEC.md`. Work follows `V2_SPEC.md` phase by phase. Before starting a phase: read the
   spec, propose a plan, wait for approval.
 - After each phase: run `pnpm test`, `pnpm check`, `pnpm lint` and
   `pnpm audit:code`, then commit with a message prefixed `v2/phase-N:`.
+- Subagents must never revert (`git checkout`/`git restore`) or reformat
+  files they did not change; say so explicitly in every brief.
 - Do not modify or migrate the v1 localStorage keys (`multiplicationTable`,
   `divisionTable`, `big-multiplicationTable`, `selected*Tables`).

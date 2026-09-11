@@ -8,7 +8,9 @@ import {
 	createProfile,
 	deleteProfile,
 	emptyProfiles,
+	ensureProfile,
 	loadProfiles,
+	renameProfile,
 	setActiveProfile,
 	type Profile,
 	type ProfilesState
@@ -40,7 +42,8 @@ class App {
 		if (this.initialized || !browser) return;
 		this.storage = localStorageAdapter();
 		purgeOtherVersions(this.storage);
-		this.profiles = loadProfiles(this.storage);
+		// There is always an active profile, so nothing has to be set up before playing
+		this.profiles = ensureProfile(this.storage, generateId, Date.now(), Math.random);
 		this.reloadSettings();
 		this.initialized = true;
 	}
@@ -57,8 +60,17 @@ class App {
 		return profile;
 	}
 
+	/** Names (or renames) the active profile and sets its figure. */
+	nameProfile(name: string, emoji: string): void {
+		const profile = this.profile;
+		if (!profile) return;
+		this.profiles = renameProfile(this.storage, profile.id, name, emoji);
+	}
+
 	removeProfile(id: string): void {
-		this.profiles = deleteProfile(this.storage, id);
+		deleteProfile(this.storage, id);
+		// Deleting the active (or the only) profile never leaves the app without one
+		this.profiles = ensureProfile(this.storage, generateId, Date.now(), Math.random);
 		this.reloadSettings();
 	}
 

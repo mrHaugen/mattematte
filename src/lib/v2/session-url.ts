@@ -8,7 +8,7 @@ import type { AnswerMode, Limit } from './settings';
 
 export const TIME_OPTIONS_MINUTES = [0.5, 1, 2, 5, 10, 20] as const;
 export const COUNT_OPTIONS = [10, 20] as const;
-export const DEFAULT_LIMIT: Limit = { kind: 'time', seconds: 120 };
+const DEFAULT_LIMIT: Limit = { kind: 'time', seconds: 120 };
 
 export function parseTables(op: Operation, raw: string | null): number[] {
 	if (!raw) return [];

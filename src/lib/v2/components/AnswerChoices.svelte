@@ -5,7 +5,6 @@
 		alternatives,
 		answer,
 		resetKey,
-		highlight = false,
 		disabled = false,
 		onselect
 	}: {
@@ -13,20 +12,23 @@
 		answer: number;
 		/** changes whenever the buttons should pop in afresh */
 		resetKey: string;
-		/** ring the correct button (error modelling) */
-		highlight?: boolean;
 		disabled?: boolean;
 		onselect: (value: number) => void;
 	} = $props();
 </script>
 
-<div class="flex justify-center gap-4 text-center text-xl" translate="no" inert={disabled}>
+<!-- data-answers: the session moves focus to the first answer when a phase change lost it -->
+<div
+	class="flex justify-center gap-4 text-center text-xl"
+	translate="no"
+	inert={disabled}
+	data-answers
+>
 	{#each alternatives as alternative, index (index)}
 		<AnswerButton
 			{alternative}
 			task={resetKey}
 			isCorrect={alternative === answer}
-			highlight={highlight && alternative === answer}
 			onselect={() => onselect(alternative)}
 		/>
 	{/each}

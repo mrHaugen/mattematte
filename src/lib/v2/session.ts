@@ -19,9 +19,11 @@ import {
 } from './facts';
 import {
 	applyAttempt,
+	hasStreak,
 	isNearlyKnown,
 	markHintUsed,
 	markIntroduced,
+	MASTERY,
 	type FactRecord,
 	type Status
 } from './mastery';
@@ -116,12 +118,17 @@ export interface SessionDeps {
 
 export const INTRO_RETRY_TEXT = 'Se på tallet over og prøv igjen 😊';
 
-export function decideInput(status: Status, answerMode: AnswerMode): InputMode {
+/**
+ * Auto mode shows answer alternatives until the child has answered the fact correctly twice in
+ * a row without a hint, then the numpad: retrieval instead of recognition, once a lucky pick
+ * among three can be ruled out. A fact that slips (one wrong) gets the alternatives back.
+ */
+export function decideInput(record: FactRecord, answerMode: AnswerMode): InputMode {
 	if (answerMode !== 'auto') return answerMode;
-	return status === 'new' || status === 'introducing' ? 'buttons' : 'numpad';
+	return hasStreak(record.recent, MASTERY.NEARLY_KNOWN_STREAK) ? 'numpad' : 'buttons';
 }
 
-export function poolFor(config: SessionConfig): { pool: FactId[]; order: FactId[] } {
+function poolFor(config: SessionConfig): { pool: FactId[]; order: FactId[] } {
 	const pool =
 		config.mode.kind === 'tables'
 			? tableFacts(config.op, config.mode.tables)
@@ -195,12 +202,7 @@ export function reduce(state: SessionState, event: SessionEvent, deps: SessionDe
 
 		case 'error-model':
 			if (event.type === 'continue') {
-				return {
-					...state,
-					phase: 'error-copy',
-					feedbackText: '',
-					item: reshuffled(state.item, deps)
-				};
+				return { ...state, phase: 'error-copy', feedbackText: '', item: forCopy(state, deps) };
 			}
 			return state;
 
@@ -220,7 +222,7 @@ export function nearlyKnownIn(state: SessionState): FactId[] {
 	return state.pool.filter((id) => isNearlyKnown(state.records[id]));
 }
 
-export function limitReached(state: SessionState): boolean {
+function limitReached(state: SessionState): boolean {
 	return state.config.limit.kind === 'count' && state.stats.itemsDone >= state.config.limit.items;
 }
 
@@ -243,7 +245,7 @@ function nextItem(state: SessionState, deps: SessionDeps): SessionState {
 	const fact = parseFactId(pick.id);
 	const record = state.records[pick.id];
 	const display = displayFor(fact, deps.rng);
-	const input = decideInput(record.status, state.config.answerMode);
+	const input = decideInput(record, state.config.answerMode);
 	const item: Item = {
 		index: state.itemCounter,
 		id: pick.id,
@@ -276,6 +278,21 @@ function afterItem(state: SessionState, deps: SessionDeps): SessionState {
 
 function finish(state: SessionState, at: number): SessionState {
 	return { ...state, phase: 'summary', endedAt: at, feedbackText: '' };
+}
+
+/**
+ * The copy after a modelled fact (Cover-Copy-Compare): the answer is covered and the child
+ * reproduces it. In auto mode that means typing it, even for a fact that had buttons —
+ * picking among three is recognition, not reproduction. A child who chose buttons keeps
+ * them, reshuffled.
+ */
+function forCopy(state: SessionState, deps: SessionDeps): Item | null {
+	const item = state.item;
+	if (!item) return null;
+	if (state.config.answerMode === 'auto' && item.input === 'buttons') {
+		return { ...item, input: 'numpad', alternatives: null };
+	}
+	return reshuffled(item, deps);
 }
 
 function reshuffled(item: Item | null, deps: SessionDeps): Item | null {

@@ -56,7 +56,7 @@ export function factId(op: Operation, a: number, b: number): FactId {
 	return `${PREFIX[op]}:${lo}x${hi}`;
 }
 
-export function makeFact(op: Operation, a: number, b: number): Fact {
+function makeFact(op: Operation, a: number, b: number): Fact {
 	const [lo, hi] = a <= b ? [a, b] : [b, a];
 	return { id: factId(op, lo, hi), op, a: lo, b: hi, product: lo * hi };
 }
@@ -103,7 +103,7 @@ export type Family = number | 'squares';
  * remaining squares, then the harder families derived from known ones.
  * The big table starts with the easy patterns (11, 12, 15) and then goes up.
  */
-export const FAMILY_ORDER = {
+const FAMILY_ORDER = {
 	small: [2, 10, 5, 1, 'squares', 3, 4, 6, 9, 7, 8],
 	big: [11, 12, 15, 13, 14, 16, 17, 18, 19]
 } as const satisfies Record<string, readonly Family[]>;

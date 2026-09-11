@@ -7,6 +7,11 @@
 	const UNIT = 10;
 	const RADIUS = 3.6;
 	const GAP = UNIT / 2;
+	// A row of more than five dots gets a smaller gap after the fifth, so "9" reads as five and
+	// four at a glance (the five-structure of ten-frames) instead of being counted one by one.
+	// Quieter than the row split, which carries the strategy.
+	const FIVE = 5;
+	const FIVE_GAP = UNIT * 0.45;
 	// Rendered size caps so a 10 × 10 fits at 380 px and a tall 10 × 2 does not run off the card.
 	const MAX_WIDTH = 240;
 	const MAX_HEIGHT = 200;
@@ -18,6 +23,7 @@
 		array.splitAfterRow ?? (array.ghostRows ? array.rows - array.ghostRows : null)
 	);
 	const ghostFrom = $derived(array.ghostRows ? array.rows - array.ghostRows : null);
+	const fiveGap = $derived(array.cols > FIVE);
 
 	const dots = $derived.by(() => {
 		const list: { cx: number; cy: number; amber: boolean; ghost: boolean }[] = [];
@@ -25,7 +31,7 @@
 			const offset = splitAt !== null && row >= splitAt ? GAP : 0;
 			for (let col = 0; col < array.cols; col++) {
 				list.push({
-					cx: col * UNIT + UNIT / 2,
+					cx: col * UNIT + UNIT / 2 + (fiveGap && col >= FIVE ? FIVE_GAP : 0),
 					cy: row * UNIT + UNIT / 2 + offset,
 					amber: array.splitAfterRow !== undefined && row >= array.splitAfterRow,
 					ghost: ghostFrom !== null && row >= ghostFrom
@@ -35,7 +41,7 @@
 		return list;
 	});
 
-	const viewWidth = $derived(array.cols * UNIT);
+	const viewWidth = $derived(array.cols * UNIT + (fiveGap ? FIVE_GAP : 0));
 	const viewHeight = $derived(array.rows * UNIT + (splitAt !== null ? GAP : 0));
 	const scale = $derived(Math.min(MAX_WIDTH / viewWidth, MAX_HEIGHT / viewHeight, MAX_CELL / UNIT));
 	const width = $derived(Math.round(viewWidth * scale));

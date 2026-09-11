@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { allFacts, parseFactId, type FactId } from './facts';
-import { applyAttempt, newRecord, type FactRecord } from './mastery';
+import { applyAttempt, markIntroduced, newRecord, type FactRecord } from './mastery';
 import { seededRng } from './rng';
 import { SCHEDULER } from './scheduler';
 import {
@@ -61,6 +61,19 @@ function learningRecords() {
 			newRecord(id),
 			{ kind: 'scored', ok: true, thinkMs: 2000, typed: true, at: 0 },
 			0
+		);
+	}
+	return records;
+}
+
+/** learning facts answered correctly twice in a row: auto mode shows the numpad */
+function rehearsedRecords() {
+	const records = learningRecords();
+	for (const id of ['m:1x2', 'm:2x2', 'm:2x3', 'm:2x4']) {
+		records[id] = applyAttempt(
+			records[id],
+			{ kind: 'scored', ok: true, thinkMs: 2000, typed: false, at: 1 },
+			1
 		);
 	}
 	return records;
@@ -139,22 +152,26 @@ describe('drill', () => {
 		expect(s.item!.index).toBe(2);
 	});
 
-	it('uses the numpad for learning facts in auto mode, buttons when overridden', () => {
-		const s = started({ mode: { kind: 'tables', tables: [2] } }, learningRecords());
+	it('uses the numpad after two correct in auto mode, buttons when overridden', () => {
+		const once = started({ mode: { kind: 'tables', tables: [2] } }, learningRecords());
+		expect(once.phase).toBe('drill');
+		expect(once.item!.input).toBe('buttons');
+
+		const s = started({ mode: { kind: 'tables', tables: [2] } }, rehearsedRecords());
 		expect(s.phase).toBe('drill');
 		expect(s.item!.input).toBe('numpad');
 		expect(s.item!.alternatives).toBeNull();
 
 		const b = started(
 			{ mode: { kind: 'tables', tables: [2] }, answerMode: 'buttons' },
-			learningRecords()
+			rehearsedRecords()
 		);
 		expect(b.item!.input).toBe('buttons');
 		expect(b.item!.alternatives).toHaveLength(3);
 	});
 
 	it('a numpad answer is recorded as typed with the think time the UI measured', () => {
-		let s = started({ mode: { kind: 'tables', tables: [2] } }, learningRecords());
+		let s = started({ mode: { kind: 'tables', tables: [2] } }, rehearsedRecords());
 		const item = s.item!;
 		expect(item.input).toBe('numpad');
 		s = reduce(s, { type: 'answer', value: item.display.answer, thinkMs: 1875, at: 5000 }, deps);
@@ -242,6 +259,26 @@ describe('error correction with modelling', () => {
 		expect(seen.indexOf(item.id)).toBeGreaterThanOrEqual(SCHEDULER.REQUEUE_MIN - 1);
 	});
 
+	it('the copy is typed from memory in auto mode, even for a fact that had buttons', () => {
+		const records = freshRecords();
+		for (const id of ['m:1x2', 'm:2x2', 'm:2x3', 'm:2x4']) {
+			records[id] = markIntroduced(newRecord(id), 0, 0);
+		}
+		let s = started({ mode: { kind: 'tables', tables: [2] } }, records);
+		expect(s.item!.input).toBe('buttons');
+		const item = s.item!;
+		s = reduce(s, answer(item.display.answer + 1), deps);
+		s = reduce(s, cont(), deps);
+		expect(s.phase).toBe('error-copy');
+		expect(s.item!.input).toBe('numpad');
+		expect(s.item!.alternatives).toBeNull();
+		// a wrong typed copy models again, and the copy stays typed
+		s = reduce(s, answer(item.display.answer + 2), deps);
+		expect(s.phase).toBe('error-model');
+		s = reduce(s, cont(), deps);
+		expect(s.item!.input).toBe('numpad');
+	});
+
 	it('reshuffles the buttons for the copy', () => {
 		let s = started(
 			{ mode: { kind: 'tables', tables: [2] }, answerMode: 'buttons' },
@@ -318,13 +355,43 @@ describe('limits', () => {
 });
 
 describe('helpers', () => {
-	it('decideInput', () => {
-		expect(decideInput('new', 'auto')).toBe('buttons');
-		expect(decideInput('introducing', 'auto')).toBe('buttons');
-		expect(decideInput('learning', 'auto')).toBe('numpad');
-		expect(decideInput('known', 'auto')).toBe('numpad');
-		expect(decideInput('new', 'numpad')).toBe('numpad');
-		expect(decideInput('known', 'buttons')).toBe('buttons');
+	it('decideInput: alternatives until two correct in a row without a hint, then the numpad', () => {
+		const ok = (at: number) => ({
+			kind: 'scored' as const,
+			ok: true,
+			thinkMs: 2000,
+			typed: false,
+			at
+		});
+		const fresh = newRecord('m:2x3');
+		const introduced = markIntroduced(fresh, 0, 0);
+		const once = applyAttempt(introduced, ok(1), 1);
+		const twice = applyAttempt(once, ok(2), 2);
+		const hintedTwice = applyAttempt(
+			once,
+			{ kind: 'hinted', ok: true, thinkMs: 2000, typed: false, at: 2 },
+			2
+		);
+		const slipped = applyAttempt(
+			twice,
+			{ kind: 'scored', ok: false, thinkMs: 2000, typed: true, at: 3 },
+			3
+		);
+		const known = applyAttempt(twice, ok(3), 3);
+
+		expect(decideInput(fresh, 'auto')).toBe('buttons');
+		expect(decideInput(introduced, 'auto')).toBe('buttons');
+		expect(once.status).toBe('learning');
+		expect(decideInput(once, 'auto')).toBe('buttons');
+		expect(decideInput(twice, 'auto')).toBe('numpad');
+		// a hinted answer is not scored, so it does not complete the streak
+		expect(decideInput(hintedTwice, 'auto')).toBe('buttons');
+		expect(known.status).toBe('known');
+		expect(decideInput(known, 'auto')).toBe('numpad');
+		// one wrong brings the alternatives back
+		expect(decideInput(slipped, 'auto')).toBe('buttons');
+		expect(decideInput(fresh, 'numpad')).toBe('numpad');
+		expect(decideInput(known, 'buttons')).toBe('buttons');
 	});
 
 	it('nearlyKnownIn lists learning facts with two recent correct answers', () => {

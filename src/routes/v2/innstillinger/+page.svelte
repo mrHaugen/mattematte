@@ -1,20 +1,25 @@
 <script lang="ts">
-	import BackButton from '#lib/components/BackButton.svelte';
+	import BackButton from '#lib/v2/components/BackButton.svelte';
 	import { app } from '#lib/v2/app.svelte.ts';
+	import { profileLabel } from '#lib/v2/profiles.ts';
 	import type { AnswerMode } from '#lib/v2/settings.ts';
 
 	const MODES: { value: AnswerMode; label: string; sub: string }[] = [
 		{
 			value: 'auto',
 			label: 'Automatisk',
-			sub: 'Knapper på nye regnestykker, tastatur når du kan dem'
+			sub: 'Svaralternativer på nye regnestykker, tastatur når du kan dem'
 		},
-		{ value: 'buttons', label: 'Alltid knapper', sub: 'Velg blant tre svar' },
+		{ value: 'buttons', label: 'Alltid flervalg', sub: 'Velg blant tre svaralternativer' },
 		{ value: 'numpad', label: 'Alltid tastatur', sub: 'Skriv svaret selv. Best for å huske' }
 	];
 
 	const selected = 'border-emerald-500 bg-emerald-50 text-emerald-700 hover:bg-emerald-50';
 </script>
+
+<svelte:head>
+	<title>Innstillinger · mattematte.no</title>
+</svelte:head>
 
 <BackButton url="/v2" />
 
@@ -33,13 +38,15 @@
 					onclick={() => app.updateSettings({ answerMode: mode.value })}
 				>
 					<span class="text-base font-bold">{mode.label}</span>
-					<span class="text-xs font-semibold opacity-60">{mode.sub}</span>
+					<span class="text-xs font-semibold {active ? 'text-emerald-700' : 'text-slate-500'}"
+						>{mode.sub}</span
+					>
 				</button>
 			{/each}
 		</div>
 		{#if app.profile}
-			<p class="mt-3 text-xs font-semibold text-slate-400">
-				Innstillingene gjelder for {app.profile.name}
+			<p class="mt-3 text-xs font-semibold text-slate-500">
+				Innstillingene gjelder for {profileLabel(app.profile)}
 			</p>
 		{/if}
 	</section>

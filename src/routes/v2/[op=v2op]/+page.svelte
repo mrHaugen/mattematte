@@ -4,7 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import BackButton from '#lib/components/BackButton.svelte';
+	import BackButton from '#lib/v2/components/BackButton.svelte';
 	import { app } from '#lib/v2/app.svelte.ts';
 	import LimitPicker from '#lib/v2/components/LimitPicker.svelte';
 	import TablePicker from '#lib/v2/components/TablePicker.svelte';
@@ -67,12 +67,16 @@
 	const selected = 'border-emerald-500 bg-emerald-50 text-emerald-700 hover:bg-emerald-50';
 </script>
 
+<svelte:head>
+	<title>{op ? `${TITLES[op]} · mattematte.no` : 'mattematte.no'}</title>
+</svelte:head>
+
 <BackButton url="/v2" />
 
 {#if op && range}
 	<div class="max-h-svh w-full max-w-sm overflow-y-auto pt-12 pb-3 roomy:py-0">
 		<h1 class="text-center text-2xl font-extrabold">{TITLES[op]}</h1>
-		<p class="mt-1 mb-3 text-center text-sm font-semibold text-slate-400">
+		<p class="mt-1 mb-3 text-center text-sm font-semibold text-slate-500">
 			{SUBTITLES[modeKind]}
 		</p>
 

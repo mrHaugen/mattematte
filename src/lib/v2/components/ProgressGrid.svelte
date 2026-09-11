@@ -36,7 +36,7 @@
 		<div aria-hidden="true"></div>
 		{#each factors as factor (factor)}
 			<div
-				class="flex aspect-square items-center justify-center text-[0.65rem] font-bold text-slate-400 tabular-nums"
+				class="flex aspect-square items-center justify-center text-[0.65rem] font-bold text-slate-500 tabular-nums"
 				aria-hidden="true"
 			>
 				{factor}
@@ -44,7 +44,7 @@
 		{/each}
 		{#each grid as row (row[0].a)}
 			<div
-				class="flex aspect-square items-center justify-center text-[0.65rem] font-bold text-slate-400 tabular-nums"
+				class="flex aspect-square items-center justify-center text-[0.65rem] font-bold text-slate-500 tabular-nums"
 				aria-hidden="true"
 			>
 				{row[0].a}

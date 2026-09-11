@@ -33,8 +33,10 @@
 					onclick={() => (value = { kind: 'time', seconds: minutes * 60 })}
 				>
 					<span class="text-xl font-extrabold">{label.value}</span>
-					<span class="text-[0.65rem] font-semibold tracking-wide uppercase opacity-60"
-						>{label.unit}</span
+					<span
+						class="text-[0.65rem] font-semibold tracking-wide uppercase {isTime(minutes)
+							? 'text-emerald-700'
+							: 'text-slate-500'}">{label.unit}</span
 					>
 				</button>
 			{/each}
@@ -51,8 +53,10 @@
 					onclick={() => (value = { kind: 'count', items })}
 				>
 					<span class="text-xl font-extrabold">{items}</span>
-					<span class="text-[0.65rem] font-semibold tracking-wide uppercase opacity-60"
-						>oppgaver</span
+					<span
+						class="text-[0.65rem] font-semibold tracking-wide uppercase {isCount(items)
+							? 'text-emerald-700'
+							: 'text-slate-500'}">oppgaver</span
 					>
 				</button>
 			{/each}
