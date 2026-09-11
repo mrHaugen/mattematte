@@ -331,7 +331,7 @@ Tester: `mode=tables&t=3,7,10` inkl. søppel (`t=abc,99` droppes, tom → path);
 
 Manuelt: velg bare 7 som fersk profil → bare 2 nye fakta drypper; 10 oppgaver → oppsummering etter 10; startskjerm husker valg.
 
-### Fase 6 — `v2/phase-6: fremgang and richer summary`
+### Fase 6 — `v2/phase-6: fremgang and richer summary` ✅ ferdig
 
 Mål: `/v2/fremgang` grid (grå new / gul learning / grønn known), celledetalj, nullstill per operasjon med bekreftelse, faner, «Anbefalt neste»-chip i `TablePicker` (første familie i `FAMILY_ORDER` med `new` fakta), oppsummeringstekster «nye fakta lært» / «nesten sikre».
 

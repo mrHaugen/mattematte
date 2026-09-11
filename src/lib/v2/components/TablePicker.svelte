@@ -1,6 +1,14 @@
 <script lang="ts">
-	let { tables = $bindable(), range }: { tables: number[]; range: { min: number; max: number } } =
-		$props();
+	let {
+		tables = $bindable(),
+		range,
+		recommended = null
+	}: {
+		tables: number[];
+		range: { min: number; max: number };
+		/** the table the research order suggests next; shown as a small chip */
+		recommended?: number | null;
+	} = $props();
 
 	const all = $derived(Array.from({ length: range.max - range.min + 1 }, (_, i) => range.min + i));
 	const isSmall = $derived(range.max <= 10);
@@ -17,14 +25,22 @@
 	<div class="grid gap-2 {isSmall ? 'grid-cols-5' : 'grid-cols-3'}" translate="no">
 		{#each all as table (table)}
 			{@const on = tables.includes(table)}
+			{@const hint = table === recommended}
 			<button
 				type="button"
-				class="btn btn-white py-1.5 text-lg {on ? selected : ''}"
+				class="btn btn-white relative py-1.5 text-lg {on ? selected : ''}"
 				aria-pressed={on}
-				aria-label="{table}-gangen"
+				aria-label="{table}-gangen{hint ? ', anbefalt neste' : ''}"
+				title={hint ? 'Anbefalt neste' : undefined}
 				onclick={() => toggle(table)}
 			>
 				{table}
+				{#if hint}
+					<span
+						class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-sky-500 px-1.5 text-[0.6rem] leading-4 font-bold whitespace-nowrap text-white"
+						aria-hidden="true">Anbefalt</span
+					>
+				{/if}
 			</button>
 		{/each}
 	</div>

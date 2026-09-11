@@ -9,9 +9,11 @@
 	import LimitPicker from '#lib/v2/components/LimitPicker.svelte';
 	import TablePicker from '#lib/v2/components/TablePicker.svelte';
 	import { factorRange, isOperation, type Operation } from '#lib/v2/facts.ts';
+	import { recommendedNextTable } from '#lib/v2/progress.ts';
 	import type { SessionMode } from '#lib/v2/session.ts';
 	import { sessionUrl } from '#lib/v2/session-url.ts';
 	import type { Limit } from '#lib/v2/settings.ts';
+	import { loadOperationState } from '#lib/v2/storage.ts';
 
 	const TITLES: Record<Operation, string> = {
 		multiplication: 'Gange',
@@ -40,6 +42,13 @@
 	let tables = $derived(op ? untrack(() => app.settings.lastTables[op] ?? []) : []);
 
 	const canStart = $derived(modeKind === 'path' || tables.length > 0);
+
+	// Lazy: only read from storage when the picker is on screen
+	const recommended = $derived(
+		op && app.profile
+			? recommendedNextTable(op, loadOperationState(app.storage, app.profile.id, op).records)
+			: null
+	);
 
 	function start() {
 		if (!op || !canStart) return;
@@ -84,7 +93,7 @@
 
 		{#if modeKind === 'tables'}
 			<div class="mt-3">
-				<TablePicker bind:tables {range} />
+				<TablePicker bind:tables {range} {recommended} />
 			</div>
 		{/if}
 
