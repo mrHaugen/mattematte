@@ -12,7 +12,7 @@
 		isCorrect: boolean;
 		task: unknown;
 		onselect: () => void;
-		/** v2: draw a ring around the button (used to point at the correct answer) */
+		/** draw a ring around the button (the big-table wizard points at the correct answer) */
 		highlight?: boolean;
 	} = $props();
 

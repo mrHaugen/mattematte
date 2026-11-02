@@ -26,11 +26,21 @@
 		@apply border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50;
 	}
 
+	/* emerald-600 / -700: white on it is 3.77:1, enough for the large bold text every
+	   primary button has (emerald-500 was 2.5:1) */
 	.btn-primary {
-		@apply border-emerald-600 bg-emerald-500 text-white hover:bg-emerald-400 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-300;
+		@apply border-emerald-700 bg-emerald-600 text-white hover:bg-emerald-700 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-300;
 	}
 
 	.card {
 		@apply rounded-3xl border-2 border-slate-200 bg-white shadow-xs;
 	}
+}
+
+/* Tailwind 4's preflight gives <button> cursor: default. Everything clickable (buttons,
+   links, role=button/radio such as the emoji picker) shows the hand, except disabled
+   controls and anything in an inert subtree (the answer buttons during the feedback
+   toast), which keep the default arrow. */
+:is(button, a[href], [role='button'], [role='radio']):not(:disabled, [inert], [inert] *) {
+	cursor: pointer;
 }

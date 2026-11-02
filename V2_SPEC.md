@@ -5,6 +5,10 @@ opprinnelige engelske utkastet og gjenspeiler beslutningene tatt 10. september
 2026 og planen som ble godkjent samme dag. Faser markeres ✅ når de er
 committet på `main`.
 
+**November 2026: v2 er appen.** Rutene ble flyttet fra `/v2` til roten, v1
+ble fjernet og `src/lib/v2` ble `src/lib`. Stier under refererer til slik det
+var under utviklingen; se «Migrering» nederst.
+
 Avvik fra det opprinnelige utkastet:
 
 - v2 bygges under ruten `/v2` på `main`, ikke på en egen gren.
@@ -399,3 +403,27 @@ Alle åtte faser er ferdige. v2 er klar for utprøving på mattematte.no/v2.
    `src/app.css` har for svak kontrast (hvit på emerald-500, 2,5:1). v2
    overstyrer den i sin layout; ved migrering bør overstyringen flyttes inn i
    `app.css`. Vurder også `lang="nb"` i `src/app.html`.
+
+## Migrering (november 2026) ✅
+
+- `src/routes/v2/*` → `src/routes/(app)/*` (fortsatt `ssr = false`); v1-rutene
+  i `(app)` slettet. `(info)` (`om`, `personvern`) er uendret og serverrendret.
+- `src/lib/v2/*` → `src/lib/*`, `#lib/v2/…` → `#lib/…`. v1-komponentene
+  `Challenge`, `GuidedSteps`, `BackButton` og `utils.ts` slettet;
+  `generateGuidedSteps` lever videre som `src/lib/big-steps.ts` med injisert
+  `rng`. `AnswerButton`, `BackLink`, `ConfettiOnClick` og `Modal` gjenbrukes.
+- `[...legacy]`-ruten sender `/v2/…` til `/…` og v1-URL-er
+  (`/multiplication/time/2`, `/big-multiplication/lett/…`) til startskjermen
+  for operasjonen.
+- `.btn-primary`-kontrasten og cursor-regelen ligger i `src/app.css`;
+  `lang="nb"` i `app.html`.
+- v1-dataene i localStorage oversettes én gang ved første oppstart
+  (`migrate-v1.ts`) inn i spilleren som opprettes, og nøklene slettes. v1 hadde
+  livstidstellere `correct`/`incorrect` og tenketiden på siste riktige svar,
+  per retning. Begge retninger slås sammen (deling: 21 : 3 og 21 : 7).
+  Aldri spurt → `new`; spurt → `learning` (ingen intro, svaralternativer til
+  to riktige); minst 5 riktige, høyst 20 % feil og tenketid under 3 s →
+  `known` (tre riktige i `recent`). `selected*Tables` blir «Velg selv»-valget.
+  Bare regnearter spilleren ikke har øvd på røres. Feilklassifisering retter
+  seg selv: `known` ryker ved første feil, `learning` blir `known` etter tre
+  raske riktige.

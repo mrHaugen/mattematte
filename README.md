@@ -4,12 +4,13 @@ Norsk nettapp for å øve gangetabellen og deletabellen, laget for barn, også d
 som strever med matte. Ingen kontoer, ingen server: alt lagres i nettleseren
 på enheten.
 
-- **v1** ligger på `/`, `/multiplication`, `/division` og `/big-multiplication`
-  og er uendret.
-- **v2** ligger på `/v2` og bygger på forskningen om hvordan barn lærer
-  multiplikasjonsfakta. Når v2 er prøvd ut, migreres v1.
+Appen bygger på forskningen om hvordan barn lærer multiplikasjonsfakta. Den
+første versjonen (v1, til november 2026) ligger i git-historikken; gamle lenker
+som `/multiplication/time/2` og `/v2/...` sendes videre til riktig side, og det
+v1 visste om regnestykkene på enheten oversettes til den nye modellen første
+gang.
 
-## Hva v2 gjør annerledes
+## Hva appen gjør
 
 Grunnlaget står i
 [The_Best_Evidence-Based_Ways_to_Teach_Multiplication_Facts.md](The_Best_Evidence-Based_Ways_to_Teach_Multiplication_Facts.md),
@@ -49,17 +50,19 @@ pnpm build        # produksjonsbygg for Vercel
 ## Struktur
 
 ```
-src/lib/components/     v1-komponenter og v1-logikk (utils.ts)
-src/lib/v2/             v2-logikk uten nettleseravhengigheter, med tester
+src/lib/                logikk uten nettleseravhengigheter, med tester
   facts.ts              regnestykker, kanoniske id-er, læringssti
   mastery.ts            status per regnestykke: new → introducing → learning → known
   scheduler.ts          valg av neste oppgave
   session.ts            øktens tilstandsmaskin
   strategies.ts         hint, utregninger og prikkebilder
+  big-steps.ts          veiviseren for den store tabellen
   spoken.ts             tekst for skjermlesere
   storage.ts            versjonert lagring bak et adaptergrensesnitt
-src/lib/v2/components/  v2-komponenter
-src/routes/v2/          v2-sider (klientrendret)
+  profiles.ts           lokale spillere; det finnes alltid en aktiv
+src/lib/components/     komponenter
+src/routes/(app)/       appen (klientrendret); [...legacy] sender gamle lenker videre
+src/routes/(info)/      om og personvern (serverrendret)
 ```
 
 ## Personvern

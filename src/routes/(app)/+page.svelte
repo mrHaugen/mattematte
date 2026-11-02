@@ -1,7 +1,7 @@
 <script lang="ts">
-	const arithmeticOperations = [
+	const operations = [
 		{
-			name: 'Multiplikasjon',
+			name: 'Gange',
 			sub: undefined,
 			link: 'multiplication',
 			symbol: '×',
@@ -9,7 +9,7 @@
 			hover: 'hover:border-amber-300 hover:bg-amber-50'
 		},
 		{
-			name: 'Divisjon',
+			name: 'Dele',
 			sub: undefined,
 			link: 'division',
 			symbol: '÷',
@@ -17,8 +17,8 @@
 			hover: 'hover:border-sky-300 hover:bg-sky-50'
 		},
 		{
-			name: 'Den store multiplikasjonstabellen',
-			sub: 'Multiplikasjon med 11 til 19',
+			name: 'Den store gangetabellen',
+			sub: 'Gange med 11 til 19',
 			link: 'big-multiplication',
 			symbol: '×',
 			badge: 'bg-violet-100 text-violet-600',
@@ -27,23 +27,22 @@
 	];
 </script>
 
+<svelte:head>
+	<title>mattematte.no</title>
+</svelte:head>
+
 <div class="flex w-full max-w-sm flex-col text-center">
 	<div class="mb-8" translate="no">
 		<div class="text-4xl font-extrabold tracking-tight">
-			matte<span class="text-emerald-500">matte</span><span class="text-slate-400">.no</span>
+			matte<span class="text-emerald-500">matte</span><span class="text-slate-500">.no</span>
 		</div>
-		<div class="mt-1 text-sm font-semibold text-slate-400">Bli knallgod i gangetabellen!</div>
+		<div class="mt-1 text-sm font-semibold text-slate-500">Bli knallgod i gangetabellen!</div>
 	</div>
 
-	<h1
-		class="mb-4 text-lg font-bold text-slate-600"
-		aria-label="Use links below to select arithmetic operations"
-	>
-		Hva vil du øve på?
-	</h1>
+	<h1 class="mb-4 text-lg font-bold text-slate-600">Hva vil du øve på?</h1>
 
 	<div class="flex flex-col space-y-3">
-		{#each arithmeticOperations as operation (operation.link)}
+		{#each operations as operation (operation.link)}
 			<a
 				class="btn btn-white {operation.hover} group gap-4 p-4 text-left"
 				translate="no"
@@ -56,7 +55,7 @@
 				<span class="flex-1">
 					<span class="block text-lg font-bold">{operation.name}</span>
 					{#if operation.sub}
-						<span class="block text-xs font-semibold text-slate-400">{operation.sub}</span>
+						<span class="block text-xs font-semibold text-slate-600">{operation.sub}</span>
 					{/if}
 				</span>
 				<svg
@@ -75,11 +74,23 @@
 			</a>
 		{/each}
 	</div>
+
+	<div class="mt-6 flex justify-center gap-3 text-sm font-semibold">
+		<a
+			class="rounded-full border-2 border-sky-200 bg-sky-50 px-4 py-1.5 text-sky-700 hover:border-sky-300"
+			href="/fremgang">📈 Fremgang</a
+		>
+		<a
+			class="rounded-full border-2 border-slate-200 bg-white px-4 py-1.5 text-slate-600 hover:border-slate-300"
+			href="/innstillinger">⚙️ Innstillinger</a
+		>
+	</div>
 </div>
 
-<div class="fixed bottom-0 flex flex-col py-5 text-center text-sm text-slate-400">
+<div class="fixed bottom-0 flex flex-col gap-1 py-5 text-center text-sm text-slate-500">
+	<span>Alt lagres bare på denne enheten</span>
 	<a
 		class="font-semibold underline decoration-slate-300 underline-offset-4 hover:text-slate-600"
-		href="/om">Om mattematte.no</a
+		href="/om">Om mattematte</a
 	>
 </div>
