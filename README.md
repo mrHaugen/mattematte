@@ -62,7 +62,7 @@ src/lib/                logikk uten nettleseravhengigheter, med tester
   profiles.ts           lokale spillere; det finnes alltid en aktiv
 src/lib/components/     komponenter
 src/routes/(app)/       appen (klientrendret); [...legacy] sender gamle lenker videre
-src/routes/(info)/      om og personvern (serverrendret)
+src/routes/(info)/      om, forskning (rapporten rendret fra markdown) og personvern (serverrendret)
 ```
 
 ## Personvern
