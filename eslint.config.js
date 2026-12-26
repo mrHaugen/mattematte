@@ -16,6 +16,10 @@ export default ts.config(
 				...globals.browser,
 				...globals.node
 			}
+		},
+		rules: {
+			// The site is always at the root of its domain, so links need no base path.
+			'svelte/no-navigation-without-resolve': 'off'
 		}
 	},
 	{
