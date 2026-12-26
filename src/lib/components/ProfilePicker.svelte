@@ -33,11 +33,13 @@
 		onclick={() => {
 			confirmingId = null;
 			ondelete(id);
-		}}>Ja, slett</button
+		}}
 	>
-	<button type="button" class="btn btn-white px-2 py-1" onclick={() => (confirmingId = null)}
-		>Avbryt</button
-	>
+		Ja, slett
+	</button>
+	<button type="button" class="btn btn-white px-2 py-1" onclick={() => (confirmingId = null)}>
+		Avbryt
+	</button>
 {/snippet}
 
 <!-- Nobody has to sign up: the device already has an active profile, so this page is where it
@@ -72,9 +74,9 @@
 							onclick={() => onselect(profile.id)}
 						>
 							<span class="text-3xl" aria-hidden="true">{profile.emoji}</span>
-							<span class="truncate text-lg font-bold" class:text-slate-500={!profile.name}
-								>{profile.name || 'Uten navn'}</span
-							>
+							<span class="truncate text-lg font-bold" class:text-slate-500={!profile.name}>
+								{profile.name || 'Uten navn'}
+							</span>
 						</button>
 						{#if confirmingId === profile.id}
 							<div class="flex flex-col justify-center gap-1 text-xs font-semibold">
@@ -86,8 +88,10 @@
 								type="button"
 								class="self-center rounded-full px-2 py-1 text-xs font-semibold text-slate-500 hover:text-rose-600"
 								aria-label="Slett {profileLabel(profile)}"
-								onclick={() => (confirmingId = profile.id)}>Slett</button
+								onclick={() => (confirmingId = profile.id)}
 							>
+								Slett
+							</button>
 						{/if}
 					</li>
 				{/each}
@@ -109,8 +113,10 @@
 		<button
 			type="button"
 			class="btn btn-white w-full py-3 text-base"
-			onclick={() => (adding = true)}>Legg til en spiller til</button
+			onclick={() => (adding = true)}
 		>
+			Legg til en spiller til
+		</button>
 	{/if}
 
 	{#if active}
@@ -125,8 +131,10 @@
 				<button
 					type="button"
 					class="rounded-full px-2 py-1 hover:text-rose-600"
-					onclick={() => (confirmingId = active.id)}>Slett denne spilleren</button
+					onclick={() => (confirmingId = active.id)}
 				>
+					Slett denne spilleren
+				</button>
 			{/if}
 		</div>
 	{/if}

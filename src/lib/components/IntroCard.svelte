@@ -36,7 +36,7 @@
 		<DotArray array={strategy.array} />
 	{/if}
 	<p class="text-sm font-semibold text-slate-500">Se godt på det, så svarer du selv etterpå.</p>
-	<button class="btn btn-primary w-full py-3 text-xl" data-autofocus onclick={onready}
-		>Jeg er klar</button
-	>
+	<button class="btn btn-primary w-full py-3 text-xl" data-autofocus onclick={onready}>
+		Jeg er klar
+	</button>
 </div>

@@ -103,12 +103,14 @@
 			: ''}"
 		onanimationend={() => {
 			if (feedback === 'incorrect') feedback = '';
-		}}>{alternative}</span
+		}}
 	>
+		{alternative}
+	</span>
 	{#each particles as particle (particle.id)}
-		<span class="particle" style="--dx: {particle.dx}px; --dy: {particle.dy}px" aria-hidden="true"
-			>{particle.emoji}</span
-		>
+		<span class="particle" style="--dx: {particle.dx}px; --dy: {particle.dy}px" aria-hidden="true">
+			{particle.emoji}
+		</span>
 	{/each}
 </button>
 

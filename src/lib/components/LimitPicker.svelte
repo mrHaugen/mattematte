@@ -36,8 +36,10 @@
 					<span
 						class="text-[0.65rem] font-semibold tracking-wide uppercase {isTime(minutes)
 							? 'text-emerald-700'
-							: 'text-slate-500'}">{label.unit}</span
+							: 'text-slate-500'}"
 					>
+						{label.unit}
+					</span>
 				</button>
 			{/each}
 		</div>
@@ -56,8 +58,10 @@
 					<span
 						class="text-[0.65rem] font-semibold tracking-wide uppercase {isCount(items)
 							? 'text-emerald-700'
-							: 'text-slate-500'}">oppgaver</span
+							: 'text-slate-500'}"
 					>
+						oppgaver
+					</span>
 				</button>
 			{/each}
 		</div>

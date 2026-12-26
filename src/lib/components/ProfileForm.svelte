@@ -60,17 +60,19 @@
 					role="radio"
 					aria-checked={candidate === emoji}
 					aria-label={candidate}
-					onclick={() => (emoji = candidate)}>{candidate}</button
+					onclick={() => (emoji = candidate)}
 				>
+					{candidate}
+				</button>
 			{/each}
 		</div>
 	</fieldset>
-	<button type="submit" class="btn btn-primary w-full py-3 text-xl" disabled={!canSubmit}
-		>{submitLabel}</button
-	>
+	<button type="submit" class="btn btn-primary w-full py-3 text-xl" disabled={!canSubmit}>
+		{submitLabel}
+	</button>
 	{#if oncancel}
-		<button type="button" class="btn btn-white w-full py-2 text-base" onclick={oncancel}
-			>Avbryt</button
-		>
+		<button type="button" class="btn btn-white w-full py-2 text-base" onclick={oncancel}>
+			Avbryt
+		</button>
 	{/if}
 </form>

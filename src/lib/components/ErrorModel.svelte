@@ -18,11 +18,11 @@
 >
 	<div class="text-sm font-bold">{text}</div>
 	<div class="text-4xl font-extrabold tracking-wide tabular-nums sm:text-5xl" translate="no">
-		<span aria-hidden="true"
-			>{display.left} <span class="text-rose-400">{symbol}</span>
+		<span aria-hidden="true">
+			{display.left} <span class="text-rose-400">{symbol}</span>
 			{display.right} <span class="text-rose-400">=</span>
-			{display.answer}</span
-		>
+			{display.answer}
+		</span>
 		<span class="sr-only">{spokenFact(display, true)}</span>
 	</div>
 	<div class="mt-1 flex flex-col items-center gap-0.5" translate="no">

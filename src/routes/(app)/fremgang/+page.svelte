@@ -78,8 +78,10 @@
 				type="button"
 				class="btn btn-white py-2 text-sm {active ? selected : ''}"
 				aria-pressed={active}
-				onclick={() => setOp(candidate)}>{TAB_NAMES[candidate]}</button
+				onclick={() => setOp(candidate)}
 			>
+				{TAB_NAMES[candidate]}
+			</button>
 		{/each}
 	</div>
 
@@ -129,18 +131,22 @@
 					<button
 						type="button"
 						class="btn border-rose-600 bg-rose-500 py-2 text-white hover:bg-rose-400"
-						onclick={reset}>Ja, nullstill</button
+						onclick={reset}
 					>
-					<button type="button" class="btn btn-white py-2" onclick={() => (confirming = false)}
-						>Avbryt</button
-					>
+						Ja, nullstill
+					</button>
+					<button type="button" class="btn btn-white py-2" onclick={() => (confirming = false)}>
+						Avbryt
+					</button>
 				</div>
 			{:else}
 				<button
 					type="button"
 					class="btn w-full border-rose-200 bg-white py-2 text-rose-600 hover:border-rose-300 hover:bg-rose-50"
-					onclick={() => (confirming = true)}>Nullstill {TAB_NAMES[op]}</button
+					onclick={() => (confirming = true)}
 				>
+					Nullstill {TAB_NAMES[op]}
+				</button>
 			{/if}
 		</section>
 	{/if}

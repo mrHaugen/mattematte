@@ -73,26 +73,34 @@
 			type="button"
 			class="btn btn-white h-16 text-2xl font-extrabold"
 			{disabled}
-			onclick={() => digit(d)}>{d}</button
+			onclick={() => digit(d)}
 		>
+			{d}
+		</button>
 	{/each}
 	<button
 		type="button"
 		class="btn btn-white h-16 text-2xl font-extrabold"
 		aria-label="Slett"
 		{disabled}
-		onclick={backspace}>⌫</button
+		onclick={backspace}
 	>
+		⌫
+	</button>
 	<button
 		type="button"
 		class="btn btn-white h-16 text-2xl font-extrabold"
 		{disabled}
-		onclick={() => digit('0')}>0</button
+		onclick={() => digit('0')}
 	>
+		0
+	</button>
 	<button
 		type="button"
 		class="btn btn-primary h-16 text-2xl font-extrabold"
 		disabled={disabled || value === ''}
-		onclick={submit}>Svar</button
+		onclick={submit}
 	>
+		Svar
+	</button>
 </div>

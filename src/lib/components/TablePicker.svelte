@@ -38,8 +38,10 @@
 				{#if hint}
 					<span
 						class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-sky-700 px-1.5 text-[0.6rem] leading-4 font-bold whitespace-nowrap text-white"
-						aria-hidden="true">Anbefalt</span
+						aria-hidden="true"
 					>
+						Anbefalt
+					</span>
 				{/if}
 			</button>
 		{/each}
@@ -49,13 +51,17 @@
 			<button
 				type="button"
 				class="rounded-md px-1 py-0.5 hover:text-slate-700 hover:underline"
-				onclick={() => (tables = [...all])}>Velg alle</button
+				onclick={() => (tables = [...all])}
 			>
+				Velg alle
+			</button>
 			<button
 				type="button"
 				class="rounded-md px-1 py-0.5 hover:text-slate-700 hover:underline"
-				onclick={() => (tables = [])}>Fjern alle</button
+				onclick={() => (tables = [])}
 			>
+				Fjern alle
+			</button>
 		</div>
 		{#if tables.length === 0}
 			<span class="text-slate-500" aria-live="polite">Velg minst én tabell</span>

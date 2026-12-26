@@ -131,7 +131,8 @@
 	</div>
 
 	<div class="border-t-2 border-slate-100 pt-6 text-sm text-slate-500">
-		<span>Spørsmål? Kontakt oss på <a class={link} href="mailto:post@1618.no">post@1618.no</a></span
-		>
+		<span>
+			Spørsmål? Kontakt oss på <a class={link} href="mailto:post@1618.no">post@1618.no</a>
+		</span>
 	</div>
 </div>

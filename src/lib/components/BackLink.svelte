@@ -5,7 +5,8 @@
 <a
 	class="inline-flex flex-row items-center gap-1.5 rounded-full border-2 border-slate-200 bg-white/80 px-3 py-1.5 text-sm font-semibold text-slate-500 shadow-xs backdrop-blur-sm transition-colors hover:border-slate-300 hover:text-slate-700"
 	href={url}
-	><svg
+>
+	<svg
 		xmlns="http://www.w3.org/2000/svg"
 		width="18"
 		height="18"
@@ -15,7 +16,9 @@
 		stroke-width="2.5"
 		stroke-linecap="round"
 		stroke-linejoin="round"
-		class="lucide lucide-move-left"><path d="M6 8L2 12L6 16" /><path d="M2 12H22" /></svg
+		class="lucide lucide-move-left"
 	>
+		<path d="M6 8L2 12L6 16" /><path d="M2 12H22" />
+	</svg>
 	<span> Tilbake </span>
 </a>

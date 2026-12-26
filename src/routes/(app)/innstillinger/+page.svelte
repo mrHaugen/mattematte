@@ -38,9 +38,9 @@
 					onclick={() => app.updateSettings({ answerMode: mode.value })}
 				>
 					<span class="text-base font-bold">{mode.label}</span>
-					<span class="text-xs font-semibold {active ? 'text-emerald-700' : 'text-slate-500'}"
-						>{mode.sub}</span
-					>
+					<span class="text-xs font-semibold {active ? 'text-emerald-700' : 'text-slate-500'}">
+						{mode.sub}
+					</span>
 				</button>
 			{/each}
 		</div>

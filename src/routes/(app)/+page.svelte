@@ -50,8 +50,10 @@
 			>
 				<span
 					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-3xl font-extrabold {operation.badge}"
-					aria-hidden="true">{operation.symbol}</span
+					aria-hidden="true"
 				>
+					{operation.symbol}
+				</span>
 				<span class="flex-1">
 					<span class="block text-lg font-bold">{operation.name}</span>
 					{#if operation.sub}
@@ -69,8 +71,10 @@
 					stroke-linecap="round"
 					stroke-linejoin="round"
 					class="text-slate-300 transition-transform group-hover:translate-x-1"
-					aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg
+					aria-hidden="true"
 				>
+					<path d="m9 18 6-6-6-6" />
+				</svg>
 			</a>
 		{/each}
 	</div>
@@ -78,12 +82,16 @@
 	<div class="mt-6 flex justify-center gap-3 text-sm font-semibold">
 		<a
 			class="rounded-full border-2 border-sky-200 bg-sky-50 px-4 py-1.5 text-sky-700 hover:border-sky-300"
-			href="/fremgang">📈 Fremgang</a
+			href="/fremgang"
 		>
+			📈 Fremgang
+		</a>
 		<a
 			class="rounded-full border-2 border-slate-200 bg-white px-4 py-1.5 text-slate-600 hover:border-slate-300"
-			href="/innstillinger">⚙️ Innstillinger</a
+			href="/innstillinger"
 		>
+			⚙️ Innstillinger
+		</a>
 	</div>
 </div>
 
@@ -91,6 +99,8 @@
 	<span>Alt lagres bare på denne enheten</span>
 	<a
 		class="font-semibold underline decoration-slate-300 underline-offset-4 hover:text-slate-600"
-		href="/om">Om mattematte</a
+		href="/om"
 	>
+		Om mattematte
+	</a>
 </div>

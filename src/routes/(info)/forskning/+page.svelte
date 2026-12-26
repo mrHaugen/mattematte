@@ -19,8 +19,10 @@
 			oppsummering på norsk, og hva vi gjorde med den, står på
 			<a
 				class="font-semibold underline decoration-slate-300 underline-offset-4 hover:text-slate-800"
-				href="/om">Om mattematte.no</a
-			>.
+				href="/om"
+			>
+				Om mattematte.no
+			</a>.
 		</p>
 	</div>
 

@@ -97,12 +97,16 @@
 	</div>
 	<button
 		class="btn btn-primary z-10 w-full py-3 text-xl {showRestart ? '' : 'invisible'}"
-		onclick={onrestart}>En gang til!</button
+		onclick={onrestart}
 	>
+		En gang til!
+	</button>
 	<a
 		class="z-10 text-sm font-semibold text-slate-500 underline decoration-slate-300 underline-offset-4 hover:text-slate-600"
-		href={backUrl}>Tilbake</a
+		href={backUrl}
 	>
+		Tilbake
+	</a>
 	<div class="pt-2 text-center text-sm text-slate-500" aria-hidden="true">{proTip}</div>
 </div>
 {#if !prefersReducedMotion.current}

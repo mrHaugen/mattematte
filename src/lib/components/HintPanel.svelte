@@ -43,8 +43,10 @@
 						{#if numbered}
 							<span
 								class="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-violet-200 text-xs font-extrabold text-violet-700"
-								aria-hidden="true">{index + 1}</span
+								aria-hidden="true"
 							>
+								{index + 1}
+							</span>
 						{/if}
 						<div class="min-w-0" class:col-span-2={!numbered}>
 							{#if step.title}
@@ -68,7 +70,9 @@
 		<button
 			type="button"
 			class="rounded-full border-2 border-slate-200 bg-white/80 px-4 py-1.5 text-sm font-semibold text-slate-500 shadow-xs transition-colors hover:border-violet-300 hover:text-violet-600"
-			onclick={onreveal}>{buttonLabel}</button
+			onclick={onreveal}
 		>
+			{buttonLabel}
+		</button>
 	{/if}
 </div>

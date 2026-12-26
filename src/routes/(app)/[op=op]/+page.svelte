@@ -85,14 +85,18 @@
 				type="button"
 				class="btn btn-white py-2 {modeKind === 'path' ? selected : ''}"
 				aria-pressed={modeKind === 'path'}
-				onclick={() => (modeKind = 'path')}>Øv</button
+				onclick={() => (modeKind = 'path')}
 			>
+				Øv
+			</button>
 			<button
 				type="button"
 				class="btn btn-white py-2 {modeKind === 'tables' ? selected : ''}"
 				aria-pressed={modeKind === 'tables'}
-				onclick={() => (modeKind = 'tables')}>Velg selv</button
+				onclick={() => (modeKind = 'tables')}
 			>
+				Velg selv
+			</button>
 		</div>
 
 		{#if modeKind === 'tables'}
@@ -109,7 +113,9 @@
 			type="button"
 			class="btn btn-primary mt-3 w-full py-3 text-xl"
 			disabled={!canStart}
-			onclick={start}>Start</button
+			onclick={start}
 		>
+			Start
+		</button>
 	</div>
 {/if}

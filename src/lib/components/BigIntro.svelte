@@ -119,17 +119,17 @@
 
 	<!-- The task itself, with the digits used in the current step colored like the step -->
 	<div class="pb-4 text-5xl font-extrabold tracking-wide sm:text-6xl" aria-hidden="true">
-		<span class={!completed && step.highlightA === 'full' ? 'text-violet-500' : ''}
-			>{tensA}<span class={!completed && step.highlightA === 'last' ? 'text-violet-500' : ''}
-				>{lastDigitA}</span
-			></span
-		>
+		<span class={!completed && step.highlightA === 'full' ? 'text-violet-500' : ''}>
+			{tensA}<span class={!completed && step.highlightA === 'last' ? 'text-violet-500' : ''}>
+				{lastDigitA}
+			</span>
+		</span>
 		<span class="text-slate-400">·</span>
-		<span
-			>{tensB}<span class={!completed && step.highlightB === 'last' ? 'text-amber-600' : ''}
-				>{lastDigitB}</span
-			></span
-		>
+		<span>
+			{tensB}<span class={!completed && step.highlightB === 'last' ? 'text-amber-600' : ''}>
+				{lastDigitB}
+			</span>
+		</span>
 	</div>
 	<p class="sr-only">{fact.a} ganger {fact.b}</p>
 
@@ -170,9 +170,9 @@
 			<div class="flex flex-col items-center gap-0.5 text-sm font-semibold text-slate-500">
 				{#each steps.slice(0, stepIndex) as done (done.prompt)}
 					<div>
-						<span aria-hidden="true"
-							>{dot(done.prompt)} = <span class="text-emerald-700">{done.answer}</span></span
-						>
+						<span aria-hidden="true">
+							{dot(done.prompt)} = <span class="text-emerald-700">{done.answer}</span>
+						</span>
 						<span class="sr-only">{spokenText(`${done.prompt} = ${done.answer}`)}</span>
 					</div>
 				{/each}
@@ -183,15 +183,15 @@
 			<div class="text-xs font-bold tracking-wide text-slate-500 uppercase">{step.title}</div>
 			<div class="mt-1 text-3xl font-extrabold">
 				<span aria-hidden="true">
-					{#each step.parts as part, index (index)}<span class={partClass(part.color)}
-							>{dot(part.text)}</span
-						>{/each}
+					{#each step.parts as part, index (index)}<span class={partClass(part.color)}>
+							{dot(part.text)}
+						</span>{/each}
 					=
 					{#if pause === 'none'}?{:else}<span class="text-emerald-600">{step.answer}</span>{/if}
 				</span>
-				<span class="sr-only"
-					>{spokenText(`${step.prompt} = ${pause === 'none' ? '?' : step.answer}`)}</span
-				>
+				<span class="sr-only">
+					{spokenText(`${step.prompt} = ${pause === 'none' ? '?' : step.answer}`)}
+				</span>
 			</div>
 		</div>
 

@@ -60,8 +60,10 @@
 						<span
 							class={result.ok ? 'text-emerald-700' : 'text-rose-700'}
 							role="img"
-							aria-label={result.ok ? 'riktig' : 'bom'}>{result.ok ? '✓' : '✗'}</span
+							aria-label={result.ok ? 'riktig' : 'bom'}
 						>
+							{result.ok ? '✓' : '✗'}
+						</span>
 					{/each}
 				{/if}
 			</dd>
