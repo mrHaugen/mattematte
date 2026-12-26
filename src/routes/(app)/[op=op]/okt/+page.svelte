@@ -40,8 +40,8 @@
 
 {#if op && profile && config}
 	{#key page.url.href + runId}
-		{@const profileId = profile.id}
-		{@const initial = loadOperationState(app.storage, profileId, op)}
+		{const profileId = $derived(profile.id)}
+		{const initial = $derived(loadOperationState(app.storage, profileId, op))}
 		<Session
 			{config}
 			{initial}

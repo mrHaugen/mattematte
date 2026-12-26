@@ -25,7 +25,7 @@
 		<h2 class="mb-2 text-sm font-bold text-slate-500">Med klokke</h2>
 		<div class="grid grid-cols-3 gap-2" translate="no">
 			{#each TIME_OPTIONS_MINUTES as minutes (minutes)}
-				{@const label = timeLabel(minutes)}
+				{const label = $derived(timeLabel(minutes))}
 				<button
 					type="button"
 					class="btn btn-white flex-col py-2 {isTime(minutes) ? selected : ''}"

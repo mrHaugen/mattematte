@@ -50,7 +50,7 @@
 				{row[0].a}
 			</div>
 			{#each row as cell (cell.b)}
-				{@const active = cell.id === selected}
+				{const active = $derived(cell.id === selected)}
 				<button
 					type="button"
 					class="aspect-square w-full rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-600 {STATUS_BG[

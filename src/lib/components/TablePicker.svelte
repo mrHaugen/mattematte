@@ -24,8 +24,8 @@
 <div>
 	<div class="grid gap-2 {isSmall ? 'grid-cols-5' : 'grid-cols-3'}" translate="no">
 		{#each all as table (table)}
-			{@const on = tables.includes(table)}
-			{@const hint = table === recommended}
+			{const on = $derived(tables.includes(table))}
+			{const hint = $derived(table === recommended)}
 			<button
 				type="button"
 				class="btn btn-white relative py-1.5 text-lg {on ? selected : ''}"

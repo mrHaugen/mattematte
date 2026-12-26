@@ -73,7 +73,7 @@
 
 	<div class="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Velg tabell">
 		{#each OPERATIONS as candidate (candidate)}
-			{@const active = candidate === op}
+			{const active = $derived(candidate === op)}
 			<button
 				type="button"
 				class="btn btn-white py-2 text-sm {active ? selected : ''}"
