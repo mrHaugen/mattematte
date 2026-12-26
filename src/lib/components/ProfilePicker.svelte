@@ -74,7 +74,7 @@
 							onclick={() => onselect(profile.id)}
 						>
 							<span class="text-3xl" aria-hidden="true">{profile.emoji}</span>
-							<span class="truncate text-lg font-bold" class:text-slate-500={!profile.name}>
+							<span class={['truncate text-lg font-bold', { 'text-slate-500': !profile.name }]}>
 								{profile.name || 'Uten navn'}
 							</span>
 						</button>

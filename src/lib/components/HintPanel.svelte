@@ -48,7 +48,7 @@
 								{index + 1}
 							</span>
 						{/if}
-						<div class="min-w-0" class:col-span-2={!numbered}>
+						<div class={['min-w-0', { 'col-span-2': !numbered }]}>
 							{#if step.title}
 								<div class="text-xs font-semibold text-slate-600">{step.title}</div>
 							{/if}
