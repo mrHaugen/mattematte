@@ -1,2 +1,4 @@
-onlyBuiltDependencies:
-  - esbuild
+# Which dependencies may run install scripts. pnpm 11+ reads only `allowBuilds`
+# and fails the install on any build script not listed here.
+allowBuilds:
+  esbuild: true
