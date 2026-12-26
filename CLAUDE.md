@@ -1,8 +1,9 @@
 # mattematte.no
 
 Norwegian web app for practising multiplication and division tables, aimed at
-children (including those who struggle with math). SvelteKit 3 (preview) +
-Svelte 5 runes + Tailwind 4 + vitest. Package manager is pnpm.
+children (including those who struggle with math). SvelteKit 3 +
+Svelte 5 runes + Tailwind 4 + vitest. Package manager is pnpm 12,
+Node 26 (both pinned in `package.json`).
 
 The app is built on research on fact fluency (Cover-Copy-Compare, Incremental
 Rehearsal, explicit instruction with modelling, derived-fact strategies); the
@@ -14,8 +15,10 @@ removed in Nov 2026; its code is in git history before that.
 - UI text is Norwegian (bokmål). Keep the warm, encouraging tone; never shame a
   wrong answer. Say "flervalg" and "svaralternativer", not "knapper".
 - Svelte 5 runes (`$state`, `$derived`, `$props`, `$effect`). No legacy stores.
+- Local constants in markup are declaration tags, `{const x = $derived(…)}`, not
+  `{@const}`; conditional classes use a `class` array/object, not `class:`.
 - Import alias `#lib/...` for `src/lib`.
-- SvelteKit 3 preview: adapter and preprocess are configured in
+- SvelteKit 3: adapter and preprocess are configured in
   `vite.config.ts` (there is no `svelte.config.js`); `tsconfig.json` extends
   `$app/tsconfig`; use `browser` from `$app/env` (not `$app/environment`) and
   `page` from `$app/state`. `#lib` is a package.json subpath import, so

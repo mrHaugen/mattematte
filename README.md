@@ -35,7 +35,7 @@ og spesifikasjonen i [V2_SPEC.md](V2_SPEC.md).
 
 ## Utvikling
 
-Krever Node 22 eller nyere og pnpm.
+Krever Node 26 og pnpm 12 (versjonene er låst i `package.json`).
 
 ```bash
 pnpm install
