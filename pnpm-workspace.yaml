@@ -2,3 +2,6 @@
 # and fails the install on any build script not listed here.
 allowBuilds:
   esbuild: true
+
+# 3 days: refuse package versions younger than this
+minimumReleaseAge: 4320
