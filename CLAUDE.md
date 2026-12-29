@@ -26,8 +26,11 @@ removed in Nov 2026; its code is in git history before that.
   Param matchers live in `src/params/index.ts` via `defineParams` from
   `@sveltejs/kit/params`; `page.url.searchParams` is read-only, copy it with
   `new URLSearchParams(page.url.search)`.
-- Svelte code is written through the `svelte-file-editor` agent and checked
-  with `svelte-autofixer`.
+- Svelte 5 code: the main session writes it itself, looks things up with the
+  Svelte MCP (`get-documentation`) when unsure, and runs `svelte-autofixer` on
+  every Svelte file it changed before committing. The `svelte-file-editor` agent
+  from the Svelte plugin is only for a large, bounded Svelte task, like other
+  agents.
 - Logic modules must not touch `localStorage` directly; inject a storage
   adapter so they are testable. Logic lives in pure modules under `src/lib/`
   (`facts`, `mastery`, `scheduler`, `session`, `storage`, `strategies`, …)
